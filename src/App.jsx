@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -137,6 +137,27 @@ const furnitureCategories = [
 ];
 
 const enquiryEndpoint = import.meta.env.VITE_ENQUIRY_API_URL?.trim();
+const maxReferenceFileBytes = 5 * 1024 * 1024;
+const allowedReferenceFileTypes = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+  "application/pdf",
+]);
+const isAppsScriptEndpoint = (() => {
+  if (!enquiryEndpoint) return false;
+  try {
+    const url = new URL(enquiryEndpoint);
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "script.google.com" &&
+      /^\/macros\/s\/[^/]+\/exec$/.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+})();
 const contactEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim();
 const configuredWhatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, "");
 const whatsappNumber =
@@ -144,6 +165,50 @@ const whatsappNumber =
     ? configuredWhatsappNumber
     : "";
 const linkedInUrl = import.meta.env.VITE_LINKEDIN_URL?.trim();
+
+function isAppsScriptResponseOrigin(origin) {
+  try {
+    const url = new URL(origin);
+    return (
+      url.protocol === "https:" &&
+      (url.hostname === "script.google.com" ||
+        url.hostname === "script.googleusercontent.com" ||
+        url.hostname.endsWith("-script.googleusercontent.com"))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        reject(new Error("The selected file could not be read."));
+        return;
+      }
+      const separator = reader.result.indexOf(",");
+      if (separator < 0) {
+        reject(new Error("The selected file could not be prepared."));
+        return;
+      }
+      resolve(reader.result.slice(separator + 1));
+    };
+    reader.onerror = () => reject(new Error("The selected file could not be read."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function createRequestId() {
+  if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
+  if (!globalThis.crypto?.getRandomValues) {
+    throw new Error("Secure request IDs are unavailable in this browser.");
+  }
+  return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+}
 
 function ContactLinks() {
   const safeLinkedInUrl =
@@ -438,6 +503,51 @@ function EnquiryForm() {
   const [message, setMessage] = useState("");
   const submissionLock = useRef(false);
   const formRef = useRef(null);
+  const requestIdRef = useRef("");
+  const requestSignatureRef = useRef("");
+  const timeoutRef = useRef(null);
+  const frameName = `aavora-response-${useId().replace(/:/g, "")}`;
+
+  useEffect(() => {
+    function handleResponse(event) {
+      if (!isAppsScriptResponseOrigin(event.origin)) return;
+
+      const response = event.data;
+      if (
+        !response ||
+        response.channel !== "aavora-enquiry" ||
+        response.requestId !== requestIdRef.current
+      ) {
+        return;
+      }
+
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+      submissionLock.current = false;
+
+      if (response.success === true) {
+        requestIdRef.current = "";
+        requestSignatureRef.current = "";
+        formRef.current?.reset();
+        setStatus("success");
+        setMessage("Thank you. Your enquiry has been saved to our response sheet.");
+        return;
+      }
+
+      setStatus("error");
+      setMessage(
+        typeof response.message === "string"
+          ? response.message
+          : "We couldn't save your enquiry. Please try again later.",
+      );
+    }
+
+    window.addEventListener("message", handleResponse);
+    return () => {
+      window.removeEventListener("message", handleResponse);
+      window.clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -449,12 +559,28 @@ function EnquiryForm() {
       return;
     }
 
-    if (!enquiryEndpoint) {
+    if (!isAppsScriptEndpoint) {
       setStatus("error");
       setMessage(
-        "The enquiry service is not connected yet, so your details were not sent. Please try again later.",
+        "The Google Sheets connection isn't configured yet, so your details were not sent.",
       );
       return;
+    }
+
+    const fileInput = form.elements.namedItem("referenceImage");
+    const referenceFile =
+      fileInput instanceof HTMLInputElement ? fileInput.files?.[0] : undefined;
+    if (referenceFile) {
+      if (referenceFile.size > maxReferenceFileBytes) {
+        setStatus("error");
+        setMessage("Reference files must be 5 MB or smaller.");
+        return;
+      }
+      if (!allowedReferenceFileTypes.has(referenceFile.type)) {
+        setStatus("error");
+        setMessage("Upload a JPG, PNG, WebP, AVIF or PDF reference file.");
+        return;
+      }
     }
 
     submissionLock.current = true;
@@ -462,37 +588,73 @@ function EnquiryForm() {
     setMessage("");
 
     try {
-      const response = await fetch(enquiryEndpoint, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
-      });
-
-      if (!response.ok) {
-        setStatus("error");
-        setMessage(
-          `The enquiry service could not accept your request (error ${response.status}). Your enquiry was not submitted. Please try again later.`,
-        );
-        return;
+      const formData = new FormData(form);
+      const signature = JSON.stringify(
+        [...formData.entries()].map(([key, value]) => [
+          key,
+          value instanceof File
+            ? `${value.name}:${value.size}:${value.lastModified}`
+            : value,
+        ]),
+      );
+      if (!requestIdRef.current || requestSignatureRef.current !== signature) {
+        requestIdRef.current = createRequestId();
+        requestSignatureRef.current = signature;
       }
 
-      setStatus("success");
-      setMessage("Thank you. Your enquiry has been submitted, and our team will be in touch.");
-      form.reset();
-    } catch (error) {
+      const fileBase64 = referenceFile ? await readFileAsBase64(referenceFile) : "";
+      const transportForm = document.createElement("form");
+      transportForm.method = "POST";
+      transportForm.action = enquiryEndpoint;
+      transportForm.target = frameName;
+      transportForm.enctype = "application/x-www-form-urlencoded";
+      transportForm.hidden = true;
+
+      for (const [key, value] of formData.entries()) {
+        if (typeof value !== "string" || key === "referenceImage") continue;
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value;
+        transportForm.appendChild(input);
+      }
+
+      const transportFields = {
+        requestId: requestIdRef.current,
+        fileName: referenceFile?.name || "",
+        fileMimeType: referenceFile?.type || "",
+        fileBase64,
+      };
+      for (const [key, value] of Object.entries(transportFields)) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value;
+        transportForm.appendChild(input);
+      }
+
+      document.body.appendChild(transportForm);
+      timeoutRef.current = window.setTimeout(() => {
+        submissionLock.current = false;
+        setStatus("error");
+        setMessage(
+          "We couldn't confirm whether your enquiry reached the sheet. Please wait before retrying to avoid duplicate entries.",
+        );
+      }, 30000);
+      transportForm.submit();
+      window.setTimeout(() => transportForm.remove(), 60000);
+    } catch {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
       setStatus("error");
-      setMessage(
-        error instanceof TypeError
-          ? "We could not reach the enquiry service. Your enquiry was not submitted. Please check your connection and try again."
-          : "Something went wrong while submitting your enquiry. Your enquiry was not submitted.",
-      );
-    } finally {
       submissionLock.current = false;
+      setMessage("We couldn't prepare your enquiry. Nothing was sent; please try again.");
     }
   }
 
   return (
-    <form className="enquiry-form" ref={formRef} onSubmit={handleSubmit} noValidate>
+    <>
+      <form className="enquiry-form" ref={formRef} onSubmit={handleSubmit} noValidate>
       <div className="form-grid">
         <Field label="Full name" name="fullName" required autoComplete="name" />
         <Field label="Company name" name="companyName" required autoComplete="organization" />
@@ -525,9 +687,12 @@ function EnquiryForm() {
             id="referenceImage"
             name="referenceImage"
             type="file"
-            accept="image/*,.pdf"
+            accept=".jpg,.jpeg,.png,.webp,.avif,.pdf"
             className="file-input"
           />
+          <span className="upload-note">
+            Files up to 5 MB are saved to your restricted Google Drive folder; a link is added to the sheet.
+          </span>
         </Field>
         <Field label="Enquiry details" name="details" required className="field-full">
           <textarea
@@ -539,13 +704,17 @@ function EnquiryForm() {
           />
         </Field>
       </div>
+      <div className="honeypot-field" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" tabIndex="-1" autoComplete="off" />
+      </div>
       <label className="consent-row" htmlFor="consent">
         <input id="consent" name="consent" type="checkbox" required />
         <span>I agree to be contacted about this enquiry.</span>
       </label>
-      {!enquiryEndpoint && (
+      {!isAppsScriptEndpoint && (
         <p className="integration-note">
-          Enquiry submission is not active until a backend endpoint is configured.
+          Google Sheets responses are not active until the Apps Script endpoint is configured.
         </p>
       )}
       <div className="form-submit-row">
@@ -562,7 +731,15 @@ function EnquiryForm() {
       >
         {message}
       </p>
-    </form>
+      </form>
+      <iframe
+        className="submission-frame"
+        name={frameName}
+        title="Enquiry submission response"
+        aria-hidden="true"
+        tabIndex="-1"
+      />
+    </>
   );
 }
 
@@ -621,14 +798,15 @@ function PrivacyDialog({ onClose }) {
       <p className="eyebrow">Privacy information</p>
       <h2 id="privacy-title">Your enquiry details</h2>
       <p>
-        Information entered in this form is sent only when an enquiry API
-        endpoint is configured. This website does not store form entries in
-        the browser. The configured service should use your details to review
-        and respond to your furniture enquiry.
+        When configured, your enquiry details are sent to Aavora Global’s
+        response spreadsheet so the team can review and reply. This website
+        does not store form entries in the browser.
       </p>
       <p>
-        Data handling, retention and a privacy contact must be confirmed by
-        Aavora Global before the enquiry service is activated.
+        If you attach a reference file, it is saved in the script owner’s
+        Google Drive and a link is added to the spreadsheet. The script does
+        not make files public; Drive permissions control who can open them.
+        Data retention and a privacy contact should be confirmed before launch.
       </p>
       {contactEmail && <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
     </dialog>

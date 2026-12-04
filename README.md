@@ -11,13 +11,22 @@ npm run dev
 
 Create a local `.env` from `.env.example` to set public configuration values. Do not put secrets in `VITE_` variables; Vite embeds them in the client bundle.
 
-## Enquiry API integration
+## Enquiry responses in Google Sheets
 
-The form submits `multipart/form-data` using `POST` to `VITE_ENQUIRY_API_URL`. Configure this variable with the publicly reachable endpoint (for example, `/api/enquiries`) only after the backend is deployed. The endpoint must accept the named form fields, including the optional `referenceImage` upload, and return a `2xx` response only when it has accepted the enquiry.
+The form can append enquiries to the `Enquiries` tab in the `Aavora Website Responses` spreadsheet through the Apps Script web app in `apps-script/Code.gs`. The first accepted enquiry creates the tab and its headers. The web app validates the required fields, stores an optional reference file (JPG, PNG, WebP, AVIF or PDF, up to 5 MB) in the deploying account's Drive, and writes its Drive link into the sheet. The script does not make uploaded files public; their access follows that account's Drive permissions.
 
-Until `VITE_ENQUIRY_API_URL` is configured, the form displays an integration notice and never reports a submission as successful. Network failures and non-`2xx` responses are shown as errors. No enquiry information is stored in this static frontend.
+### One-time Apps Script setup
 
-The API endpoint, its deployment, spam protection, validation, secure file handling, data retention, and privacy practices are not included in this repository and must be implemented and reviewed before accepting live enquiries.
+1. Open the response spreadsheet and choose **Extensions → Apps Script**.
+2. Replace the editor's `Code.gs` with [`apps-script/Code.gs`](./apps-script/Code.gs).
+3. In **Project Settings**, enable **Show "appsscript.json" manifest file in editor**, then replace the manifest with [`apps-script/appsscript.json`](./apps-script/appsscript.json).
+4. In **Project Settings → Script properties**, add `SPREADSHEET_ID` with the ID from the spreadsheet URL (the text between `/d/` and `/edit`).
+5. Save, choose **Deploy → New deployment → Web app**, set **Execute as** to yourself and access to **Anyone**, then deploy. Review and approve Google's requested Sheets and Drive permissions in your own account. Copy the deployed URL ending in `/exec`.
+6. The current public Apps Script `/exec` URL is configured in `.env.production`; rebuild and redeploy the site after changing the Apps Script deployment. For local testing, put the same value in `.env` and restart Vite. A hosting provider can override `VITE_ENQUIRY_API_URL` in its build environment.
+
+The endpoint URL is public client-side configuration, not a secret. The browser posts through a hidden iframe because Apps Script web apps do not provide a normal cross-origin `fetch` response. The form only shows success when it receives the matching Apps Script confirmation; if confirmation times out, it warns that delivery could not be verified and reuses an idempotency ID on an unchanged retry.
+
+The web app is publicly reachable so website visitors can submit it. The script includes server-side validation and a honeypot, but these are not a substitute for CAPTCHA or stronger abuse controls. Keep the spreadsheet private, review Drive sharing, and finalize data-retention/privacy details before production. Do not put credentials in any `VITE_` variable; Vite embeds those values in the public client bundle.
 
 ## Business contact configuration
 

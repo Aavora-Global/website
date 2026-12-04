@@ -814,6 +814,30 @@ p {
   cursor: pointer;
 }
 
+.upload-note {
+  color: rgba(36, 35, 31, 0.57);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.honeypot-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.submission-frame {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0;
+  visibility: hidden;
+}
+
 .field-full {
   grid-column: 1 / -1;
 }
