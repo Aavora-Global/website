@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SeoHead from "../components/SeoHead";
+import { BrandShowcasePanel } from "../components/BrandLogo";
 
 export default function AboutPage() {
   return (
@@ -23,9 +24,7 @@ export default function AboutPage() {
       </section>
 
       <section className="about-section section-pad">
-        <div className="about-mark" aria-hidden="true">
-          AG
-        </div>
+        <BrandShowcasePanel />
         <div className="about-copy">
           <p className="eyebrow">Who We Are</p>
           <h2>Bridging international buyers and India&apos;s furniture ecosystem.</h2>

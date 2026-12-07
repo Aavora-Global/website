@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import { CATALOGUE_CATEGORIES } from "../data/catalogue";
+import { BrandLockup } from "./BrandLogo";
 import { WHATSAPP_BASE_URL, WHATSAPP_NUMBER_DISPLAY } from "./EnquiryForm";
 
 const NAV_ITEMS = [
@@ -75,10 +76,7 @@ export default function Layout({ children }) {
       </a>
 
       <header className="site-header">
-        <Link className="brand" to="/" aria-label="Aavora Global home">
-          <span className="brand-name">AAVORA</span>
-          <span className="brand-sub">GLOBAL</span>
-        </Link>
+        <BrandLockup />
 
         <button
           className="menu-toggle"
@@ -124,10 +122,7 @@ export default function Layout({ children }) {
       <footer className="site-footer">
         <div className="footer-main footer-main-expanded">
           <div className="footer-brand-block">
-            <Link className="brand brand-footer" to="/" aria-label="Aavora Global home">
-              <span className="brand-name">AAVORA</span>
-              <span className="brand-sub">GLOBAL</span>
-            </Link>
+            <BrandLockup footer />
             <p>
               An India-based furniture sourcing and trade intermediary connecting
               international buyers, retailers, designers, and hospitality projects

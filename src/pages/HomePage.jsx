@@ -16,6 +16,7 @@ import {
 import SeoHead from "../components/SeoHead";
 import ProductCard from "../components/ProductCard";
 import QuoteModal from "../components/QuoteModal";
+import { BrandShowcasePanel } from "../components/BrandLogo";
 import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
 
@@ -177,9 +178,7 @@ export default function HomePage() {
 
       {/* A. Introduction */}
       <motion.section {...fadeUp} className="about-section section-pad" id="introduction">
-        <div className="about-mark" aria-hidden="true">
-          AG
-        </div>
+        <BrandShowcasePanel />
         <div className="about-copy">
           <p className="eyebrow">A thoughtful point of connection</p>
           <h2>Connecting global buyers with Indian furniture suppliers.</h2>

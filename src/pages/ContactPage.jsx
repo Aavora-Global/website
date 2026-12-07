@@ -1,5 +1,6 @@
 import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
 import SeoHead from "../components/SeoHead";
+import { BrandLockup } from "../components/BrandLogo";
 import EnquiryForm, {
   WHATSAPP_BASE_URL,
   WHATSAPP_NUMBER_DISPLAY,
@@ -29,7 +30,10 @@ export default function ContactPage() {
       <section className="contact-section section-pad">
         <div className="contact-intro">
           <p className="eyebrow">Direct Trade Desk</p>
-          <h2>AAVORA GLOBAL</h2>
+          <div className="contact-brand-header">
+            <BrandLockup staticBlock />
+            <h2 className="sr-only">AAVORA GLOBAL</h2>
+          </div>
           <p>
             International furniture sourcing and trade intermediary serving buyers
             across the UAE, United Kingdom, United States, Europe, and global markets.
