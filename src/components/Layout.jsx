@@ -1,0 +1,198 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
+import { CATALOGUE_CATEGORIES } from "../data/catalogue";
+import { WHATSAPP_BASE_URL, WHATSAPP_NUMBER_DISPLAY } from "./EnquiryForm";
+
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Collections", to: "/collections" },
+  { label: "Product Catalogue", to: "/catalogue" },
+  { label: "Sourcing Solutions", to: "/sourcing-solutions" },
+  { label: "Industries", to: "/industries" },
+  { label: "About Aavora", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
+
+function PrivacyDialog({ onClose }) {
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    dialogRef.current?.showModal();
+  }, []);
+
+  return (
+    <dialog
+      className="privacy-dialog"
+      ref={dialogRef}
+      aria-labelledby="privacy-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialogRef.current?.close();
+      }}
+    >
+      <button
+        className="dialog-close"
+        type="button"
+        onClick={() => dialogRef.current?.close()}
+        aria-label="Close privacy information"
+        autoFocus
+      >
+        <X size={19} />
+      </button>
+      <p className="eyebrow">Privacy information</p>
+      <h2 id="privacy-title">Your enquiry details</h2>
+      <p>
+        When submitted, your enquiry details are recorded in Aavora Global’s
+        private response sheet so our trade team can review and respond to your
+        sourcing request. This website does not store form entries locally in the browser.
+      </p>
+      <p>
+        If you attach a reference image or drawing, it is stored privately in
+        our enquiry drive folder for review alongside your project brief.
+      </p>
+      <a className="text-link" href="mailto:rudrapratap@aavoraglobal.in">
+        rudrapratap@aavoraglobal.in
+      </a>
+    </dialog>
+  );
+}
+
+export default function Layout({ children }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, search]);
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <header className="site-header">
+        <Link className="brand" to="/" aria-label="Aavora Global home">
+          <span className="brand-name">AAVORA</span>
+          <span className="brand-sub">GLOBAL</span>
+        </Link>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+
+        <nav
+          id="primary-navigation"
+          className={`primary-nav${menuOpen ? " is-open" : ""}`}
+          aria-label="Main navigation"
+        >
+          <div className="nav-links-group">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) => (isActive ? "nav-link is-active" : "nav-link")}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+          <div className="nav-cta-group">
+            <Link className="nav-cta-outline" to="/catalogue">
+              Explore Catalogue
+            </Link>
+            <Link className="nav-cta" to="/contact">
+              Discuss a Project <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      <main id="main-content">{children}</main>
+
+      <footer className="site-footer">
+        <div className="footer-main footer-main-expanded">
+          <div className="footer-brand-block">
+            <Link className="brand brand-footer" to="/" aria-label="Aavora Global home">
+              <span className="brand-name">AAVORA</span>
+              <span className="brand-sub">GLOBAL</span>
+            </Link>
+            <p>
+              An India-based furniture sourcing and trade intermediary connecting
+              international buyers, retailers, designers, and hospitality projects
+              with curated furniture collections from India.
+            </p>
+          </div>
+
+          <div className="footer-nav-block">
+            <h2>Explore</h2>
+            <Link to="/">Home</Link>
+            <Link to="/collections">Collections</Link>
+            <Link to="/catalogue">Product Catalogue</Link>
+            <Link to="/sourcing-solutions">Sourcing Solutions</Link>
+            <Link to="/industries">Industries</Link>
+            <Link to="/about">About Aavora</Link>
+            <Link to="/contact">Contact</Link>
+          </div>
+
+          <div className="footer-nav-block">
+            <h2>Catalogue</h2>
+            {CATALOGUE_CATEGORIES.slice(0, 6).map((cat) => (
+              <Link
+                key={cat.slug}
+                to={`/catalogue?category=${encodeURIComponent(cat.name)}`}
+              >
+                {cat.shortLabel}
+              </Link>
+            ))}
+          </div>
+
+          <div className="footer-contact-block">
+            <h2>Trade Desk</h2>
+            <span>Jodhpur, Rajasthan, India</span>
+            <a className="footer-contact-link" href="https://aavoraglobal.in">
+              aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a className="footer-contact-link" href="mailto:rudrapratap@aavoraglobal.in">
+              rudrapratap@aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              className="footer-contact-link"
+              href={WHATSAPP_BASE_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={13} aria-hidden="true" />
+              WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
+            </a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Aavora Global · Jodhpur, Rajasthan, India</span>
+          <span className="footer-made">Furniture sourcing from India.</span>
+          <button
+            className="privacy-link"
+            type="button"
+            onClick={() => setPrivacyOpen(true)}
+          >
+            Privacy policy
+          </button>
+        </div>
+      </footer>
+
+      {privacyOpen && <PrivacyDialog onClose={() => setPrivacyOpen(false)} />}
+    </>
+  );
+}

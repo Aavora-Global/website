@@ -1,48 +1,74 @@
-# Aavora Global Website
+# Aavora Global — Website & Digital Furniture Catalogue
 
-Responsive React + Vite landing page for Aavora Global, an India-based furniture sourcing and trade agency. The site describes sourcing and manufacturing coordination with partners in Jodhpur; it does not claim that Aavora owns a factory.
+**Aavora Global** (`https://aavoraglobal.in`) is an international furniture sourcing and trade intermediary based in Jodhpur, Rajasthan, India.
 
-## Run locally
+This repository powers the multi-page digital showroom, curated product catalogue, B2B sourcing workflow overview, and live enquiry intake system.
 
-```sh
+---
+
+## Routes & Architecture
+
+| Route | Component | Purpose |
+| --- | --- | --- |
+| `/` | `HomePage` | Editorial hero, positioning, 8 collection cards, industries, featured catalogue pieces, process & enquiry |
+| `/collections` | `CollectionsPage` | Overview of all 8 furniture categories with live product counts |
+| `/catalogue` | `CataloguePage` | Interactive digital showroom with search, category tabs, material filter, sort, and instant quote modal across 8 categories (`Hospitality & Bar Furniture`, `Living & Lounge`, `Dining & Entertainment`, `Bedroom Furniture`, `Office & Storage`, `Designer Furniture`, `Home Décor & Lighting`, `Serveware & Tabletop`) |
+| `/catalogue/:slug` | `ProductDetailPage` | Multi-angle image gallery, verified specs, JSON-LD Product schema, similar pieces, WhatsApp & Quote actions |
+| `/sourcing-solutions` | `SourcingSolutionsPage` | Sourcing capabilities & 5-stage international project workflow |
+| `/industries` | `IndustriesPage` | Residential, hospitality, commercial, F&B, and retail trade segments |
+| `/about` | `AboutPage` | Aavora Global sourcing model and verified contact information |
+| `/contact` | `ContactPage` | Direct email/WhatsApp trade contact and Google Apps Script B2B enquiry form |
+
+Detailed instructions for maintaining `src/data/catalogueProducts.json` and WebP assets are in [CATALOGUE_GUIDE.md](./CATALOGUE_GUIDE.md).
+
+---
+
+## Local Development
+
+```bash
 npm install
 npm run dev
 ```
 
-Create a local `.env` from `.env.example` to set public configuration values. Do not put secrets in `VITE_` variables; Vite embeds them in the client bundle.
+To build and test the production bundle locally:
 
-## Enquiry responses in Google Sheets
-
-The form can append enquiries to the `Enquiries` tab in the `Aavora Website Responses` spreadsheet through the Apps Script web app in `apps-script/Code.gs`. The first accepted enquiry creates the tab and its headers. The web app validates the required fields, stores an optional reference file (JPG, PNG, WebP, AVIF or PDF, up to 5 MB) in the deploying account's Drive, and writes its Drive link into the sheet. The script does not make uploaded files public; their access follows that account's Drive permissions.
-
-### One-time Apps Script setup
-
-1. Open the response spreadsheet and choose **Extensions → Apps Script**.
-2. Replace the editor's `Code.gs` with [`apps-script/Code.gs`](./apps-script/Code.gs).
-3. In **Project Settings**, enable **Show "appsscript.json" manifest file in editor**, then replace the manifest with [`apps-script/appsscript.json`](./apps-script/appsscript.json).
-4. In **Project Settings → Script properties**, add `SPREADSHEET_ID` with the ID from the spreadsheet URL (the text between `/d/` and `/edit`).
-5. Save, choose **Deploy → New deployment → Web app**, set **Execute as** to yourself and access to **Anyone**, then deploy. Review and approve Google's requested Sheets and Drive permissions in your own account. Copy the deployed URL ending in `/exec`.
-6. The current public Apps Script `/exec` URL is configured in `.env.production`; rebuild and redeploy the site after changing the Apps Script deployment. For local testing, put the same value in `.env` and restart Vite. A hosting provider can override `VITE_ENQUIRY_API_URL` in its build environment.
-
-The endpoint URL is public client-side configuration, not a secret. The browser posts through a hidden iframe because Apps Script web apps do not provide a normal cross-origin `fetch` response. The form only shows success when it receives the matching Apps Script confirmation; if confirmation times out, it warns that delivery could not be verified and reuses an idempotency ID on an unchanged retry.
-
-The web app is publicly reachable so website visitors can submit it. The script includes server-side validation and a honeypot, but these are not a substitute for CAPTCHA or stronger abuse controls. Keep the spreadsheet private, review Drive sharing, and finalize data-retention/privacy details before production. Do not put credentials in any `VITE_` variable; Vite embeds those values in the public client bundle.
-
-## Business contact configuration
-
-Set these variables only after the details have been verified:
-
-- `VITE_CONTACT_EMAIL`
-- `VITE_WHATSAPP_NUMBER` (international format; digits only recommended)
-- `VITE_LINKEDIN_URL` (HTTPS LinkedIn company page)
-
-The website shows a configuration notice instead of inventing contact details when a value is missing. Update the privacy information and publish the final data-handling policy before enabling the enquiry backend.
-
-## Build
-
-```sh
+```bash
 npm run build
 npm run preview
 ```
 
-Furniture photographs are editorial references delivered by Unsplash's image CDN in an optimized format where supported. They are not represented as photographs of Aavora's manufacturing partners' products. Replace them with authorized partner photography when available.
+---
+
+## Trade Enquiry Backend (Google Apps Script)
+
+Enquiry forms (on `/contact`, `/`, and `QuoteModal`) submit via hidden form `POST` to the deployed Google Apps Script web app configured in `.env` and `.env.production`:
+
+```env
+VITE_ENQUIRY_API_URL=https://script.google.com/macros/s/.../exec
+```
+
+The backend source lives in `apps-script/Code.gs`. It validates required fields (`fullName`, `companyName`, `email`, `country`, `buyerType`, `category`, `details`, `consent`), stores submissions in Google Sheets + Google Drive, and notifies `window.top.postMessage`.
+
+---
+
+## Vercel Deployment Instructions
+
+1. Ensure the GitHub repository (`https://github.com/Aavora-Global/website`) is up to date.
+2. In Vercel (`vercel.com`), import the repository (or trigger a redeploy if already linked):
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Verify Environment Variables in Vercel Project Settings:
+   - `VITE_ENQUIRY_API_URL` = your deployed Google Apps Script `/exec` URL.
+4. `vercel.json` is included in the root so all React Router paths (`/catalogue`, `/catalogue/:slug`, `/collections`, etc.) rewrite cleanly to `/index.html` with `200` status, and `/images/products/*` receive long-lived cache headers.
+5. Attach custom domain `aavoraglobal.in` (and `www.aavoraglobal.in` redirecting to root) in **Vercel -> Settings -> Domains**.
+6. Submit `https://aavoraglobal.in/sitemap.xml` in Google Search Console after deployment.
+
+---
+
+## Official Contact
+
+- **Website:** https://aavoraglobal.in
+- **Email:** rudrapratap@aavoraglobal.in
+- **WhatsApp:** +91 7877504554
+- **Location:** Jodhpur, Rajasthan, India
