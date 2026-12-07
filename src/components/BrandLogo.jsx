@@ -3,7 +3,16 @@ import { Link } from "react-router-dom";
 export const OFFICIAL_LOGO_SRC = "/images/aavora-logo.png";
 export const OFFICIAL_MARK_SRC = "/images/aavora-mark.png";
 
-export function BrandLockup({ footer = false, staticBlock = false }) {
+export function BrandLockup({ footer = false, staticBlock = false, wordmarkOnly = false }) {
+  if (wordmarkOnly) {
+    return (
+      <Link className="brand brand-wordmark" to="/" aria-label="Aavora Global home">
+        <span className="brand-name">AAVORA</span>
+        <span className="brand-sub">GLOBAL</span>
+      </Link>
+    );
+  }
+
   const markClass = footer
     ? "brand-mark-img brand-mark-footer"
     : "brand-mark-img";

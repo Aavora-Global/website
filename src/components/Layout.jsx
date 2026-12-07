@@ -76,7 +76,7 @@ export default function Layout({ children }) {
       </a>
 
       <header className="site-header">
-        <BrandLockup />
+        <BrandLockup wordmarkOnly />
 
         <button
           className="menu-toggle"
