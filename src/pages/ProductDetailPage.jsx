@@ -152,12 +152,18 @@ export default function ProductDetailPage() {
                     <dd>{product.dimensions}</dd>
                   </div>
                 )}
-                {product.sourceBrand && (
-                  <div>
-                    <dt>Source Attribution</dt>
-                    <dd>Curated from {product.sourceBrand} (India)</dd>
-                  </div>
-                )}
+                <div>
+                  <dt>Availability Status</dt>
+                  <dd>
+                    {/(bone|mother of pearl|mop)/i.test(product.material || "")
+                      ? "Made to order"
+                      : "Availability to be confirmed"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Reference ID</dt>
+                  <dd>{product.id.toUpperCase()}</dd>
+                </div>
               </dl>
             </div>
 

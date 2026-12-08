@@ -5,11 +5,21 @@ import AboutPage from "./pages/AboutPage";
 import CataloguePage from "./pages/CataloguePage";
 import CollectionsPage from "./pages/CollectionsPage";
 import ContactPage from "./pages/ContactPage";
+import CustomSourcingPage from "./pages/CustomSourcingPage";
+import DesignersPage from "./pages/DesignersPage";
 import HomePage from "./pages/HomePage";
 import IndustriesPage from "./pages/IndustriesPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import ProjectSourcingPage from "./pages/ProjectSourcingPage";
+import RequestQuotePage from "./pages/RequestQuotePage";
 import SaudiTablesPage from "./pages/SaudiTablesPage";
 import SourcingSolutionsPage from "./pages/SourcingSolutionsPage";
+import {
+  BoneInlayPage,
+  DesignerFurniturePage,
+  MotherOfPearlPage,
+  StatementPiecesPage,
+} from "./pages/StrategicCollectionPages";
 
 function NotFoundPage() {
   return (
@@ -24,11 +34,11 @@ function NotFoundPage() {
         <h1 id="not-found-title">Page not found</h1>
         <p>
           The page you are looking for is not available. Explore our furniture
-          catalogue or return to the homepage.
+          collections or return to the homepage.
         </p>
         <div className="inline-actions" style={{ justifyContent: "center" }}>
-          <Link className="button button-forest" to="/catalogue">
-            Browse Catalogue
+          <Link className="button button-forest" to="/collections">
+            Explore Collections
           </Link>
           <Link className="button button-dark" to="/">
             Return Home
@@ -45,7 +55,15 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/collections" element={<CollectionsPage />} />
+        <Route path="/collections/bone-inlay" element={<BoneInlayPage />} />
+        <Route path="/collections/mother-of-pearl" element={<MotherOfPearlPage />} />
+        <Route path="/collections/statement-pieces" element={<StatementPiecesPage />} />
+        <Route path="/collections/designer-furniture" element={<DesignerFurniturePage />} />
         <Route path="/saudi-tables" element={<SaudiTablesPage />} />
+        <Route path="/designers" element={<DesignersPage />} />
+        <Route path="/custom-sourcing" element={<CustomSourcingPage />} />
+        <Route path="/project-sourcing" element={<ProjectSourcingPage />} />
+        <Route path="/request-a-quote" element={<RequestQuotePage />} />
         <Route path="/catalogue" element={<CataloguePage />} />
         <Route path="/catalogue/:slug" element={<ProductDetailPage />} />
         <Route path="/sourcing-solutions" element={<SourcingSolutionsPage />} />

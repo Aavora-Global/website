@@ -24,6 +24,7 @@ import {
   WHATSAPP_NUMBER_TELEPHONE,
 } from "../components/EnquiryForm";
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
+import { STRATEGIC_COLLECTIONS } from "../data/strategicCollections";
 
 const HOME_COLLECTIONS = CATALOGUE_CATEGORIES.slice(0, 7);
 
@@ -119,7 +120,6 @@ const ORG_JSON_LD = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: "rudrapratap@aavoraglobal.in",
     telephone: WHATSAPP_NUMBER_TELEPHONE,
   },
 };
@@ -138,8 +138,8 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title="Aavora Global — Furniture Sourcing from India"
-        description="Aavora Global connects international buyers, furniture businesses and project professionals with curated furniture sourcing opportunities from India."
+        title="Aavora Global — Curated Furniture & Artisanal Sourcing from India"
+        description="Distinctive furniture, handcrafted statement pieces and bespoke sourcing for interior designers, architects, hospitality projects and premium buyers worldwide."
         path="/"
         jsonLd={ORG_JSON_LD}
       />
@@ -154,24 +154,20 @@ export default function HomePage() {
         />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow hero-eyebrow">Furniture Sourcing · Jodhpur, Rajasthan, India</p>
+          <p className="eyebrow hero-eyebrow">CURATED FURNITURE &amp; ARTISANAL SOURCING FROM INDIA</p>
           <h1 id="hero-title">
-            Distinctive Furniture.
-            <br />
-            Sourced from India.
-            <br />
-            <span>Connected to the World.</span>
+            Furniture &amp; Artisanal Sourcing from India
           </h1>
           <p className="hero-copy">
-            Aavora Global connects international buyers, furniture businesses and
-            project professionals with curated furniture sourcing opportunities from India.
+            Distinctive furniture, handcrafted statement pieces and bespoke sourcing for
+            interior designers, architects, hospitality projects and premium buyers worldwide.
           </p>
           <div className="hero-actions">
-            <Link className="button button-light" to="/catalogue">
-              Explore Furniture Catalogue <ArrowRight size={16} aria-hidden="true" />
+            <Link className="button button-light" to="/collections">
+              Explore Collections <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link className="button button-outline" to="/contact">
-              Discuss Your Requirements <ArrowUpRight size={16} aria-hidden="true" />
+            <Link className="button button-outline" to="/designers">
+              Work With Aavora <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -208,6 +204,58 @@ export default function HomePage() {
               Sourcing Solutions <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </motion.section>
+
+      {/* A2. One Piece. Distinctive Character. + Four Strategic Collections */}
+      <motion.section {...fadeUp} className="one-piece-band section-pad" aria-labelledby="one-piece-heading">
+        <div className="one-piece-grid">
+          <div>
+            <p className="eyebrow">SINGLE PIECE · SMALL BATCH · PROJECT SOURCING</p>
+            <h2 id="one-piece-heading">ONE PIECE. DISTINCTIVE CHARACTER.</h2>
+            <p className="about-body">
+              Aavora Global supports single-piece statement sourcing—enabling interior
+              designers, architects, and private project clients to source one focal
+              bone-inlay console, mother-of-pearl cabinet, or handcrafted mirror directly
+              from India without minimum container requirements.
+            </p>
+            <div className="inline-actions">
+              <Link className="button button-forest" to="/collections/statement-pieces">
+                Explore Statement Pieces <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link className="button button-dark" to="/request-a-quote?quantity=One%20piece">
+                Request Single-Piece Quote <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="one-piece-visual">
+            <img
+              src="/images/products/aztec-noir-geometric-inlay-console-table/01.webp"
+              alt="Geometric bone inlay entryway console table sourced individually from India"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="strategic-grid-4" style={{ marginTop: "48px" }}>
+          {STRATEGIC_COLLECTIONS.map((col) => (
+            <article className="editorial-info-card strategic-col-card" key={col.slug}>
+              <Link to={col.path} className="strategic-col-thumb">
+                <img src={col.heroImage} alt={`${col.title} collection`} loading="lazy" />
+                <span className="editorial-card-num" style={{ position: "absolute", top: "10px", left: "10px", background: "rgba(247,245,240,0.92)", padding: "3px 8px", margin: 0 }}>{col.number}</span>
+              </Link>
+              <h3>
+                <Link to={col.path}>{col.title}</Link>
+              </h3>
+              <p>{col.summary}</p>
+              <div style={{ marginTop: "14px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
+                <Link className="text-link" to={col.path}>
+                  View Collection <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </motion.section>
 

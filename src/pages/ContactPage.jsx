@@ -1,7 +1,8 @@
-import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Globe2, MapPin, MessageCircle } from "lucide-react";
 import SeoHead from "../components/SeoHead";
 import { BrandLockup } from "../components/BrandLogo";
-import EnquiryForm, {
+import TradeEnquiryForm from "../components/TradeEnquiryForm";
+import {
   WHATSAPP_BASE_URL,
   WHATSAPP_NUMBER_DISPLAY,
 } from "../components/EnquiryForm";
@@ -35,8 +36,9 @@ export default function ContactPage() {
             <h2 className="sr-only">AAVORA GLOBAL</h2>
           </div>
           <p>
-            International furniture sourcing and trade intermediary serving buyers
-            across the UAE, United Kingdom, United States, Europe, and global markets.
+            International furniture and artisanal sourcing partner serving interior
+            designers, architects, hospitality buyers, retailers, and private project
+            clients worldwide.
           </p>
 
           <div className="contact-details-stack">
@@ -44,7 +46,7 @@ export default function ContactPage() {
               <MapPin size={16} className="contact-detail-icon" aria-hidden="true" />
               <div>
                 <strong>Location</strong>
-                <span>Jodhpur, Rajasthan, India</span>
+                <span>Jodhpur, Rajasthan – India</span>
               </div>
             </div>
 
@@ -54,16 +56,6 @@ export default function ContactPage() {
                 <strong>Website</strong>
                 <a className="contact-link" href="https://aavoraglobal.in">
                   https://aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="contact-detail-row">
-              <Mail size={16} className="contact-detail-icon" aria-hidden="true" />
-              <div>
-                <strong>Official Email</strong>
-                <a className="contact-link" href="mailto:rudrapratap@aavoraglobal.in">
-                  rudrapratap@aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -88,7 +80,7 @@ export default function ContactPage() {
             <a
               className="button button-forest"
               href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
-                "Hello Aavora Global, I would like to discuss furniture sourcing requirements.",
+                "Hello Aavora Global, I would like to discuss a furniture sourcing enquiry.",
               )}`}
               target="_blank"
               rel="noreferrer"
@@ -100,8 +92,8 @@ export default function ContactPage() {
         </div>
 
         <div className="contact-form-wrap">
-          <h3 className="form-section-title">Business Enquiry Form</h3>
-          <EnquiryForm />
+          <h3 className="form-section-title">Submit an Enquiry</h3>
+          <TradeEnquiryForm submitLabel="Send Sourcing Enquiry" formContext="Contact Page" />
         </div>
       </section>
     </>

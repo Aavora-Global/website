@@ -16,6 +16,46 @@
     <priority>0.92</priority>
   </url>
   <url>
+    <loc>https://aavoraglobal.in/collections/bone-inlay</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/collections/mother-of-pearl</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/collections/statement-pieces</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/collections/designer-furniture</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/designers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/custom-sourcing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/project-sourcing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aavoraglobal.in/request-a-quote</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://aavoraglobal.in/catalogue</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>

@@ -10,12 +10,20 @@ const NAV_ITEMS = [
   {
     label: "Collections",
     to: "/collections",
-    children: [{ label: "Saudi Table Collection", to: "/saudi-tables" }],
+    children: [
+      { label: "All Collections", to: "/collections" },
+      { label: "Bone Inlay", to: "/collections/bone-inlay" },
+      { label: "Mother of Pearl", to: "/collections/mother-of-pearl" },
+      { label: "Statement Pieces", to: "/collections/statement-pieces" },
+      { label: "Designer Furniture", to: "/collections/designer-furniture" },
+      { label: "Saudi Table Collection", to: "/saudi-tables" },
+      { label: "Digital Catalogue", to: "/catalogue" },
+    ],
   },
-  { label: "Product Catalogue", to: "/catalogue" },
-  { label: "Sourcing Solutions", to: "/sourcing-solutions" },
-  { label: "Industries", to: "/industries" },
-  { label: "About Aavora", to: "/about" },
+  { label: "For Designers", to: "/designers" },
+  { label: "Custom Sourcing", to: "/custom-sourcing" },
+  { label: "Project Sourcing", to: "/project-sourcing" },
+  { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -56,9 +64,9 @@ function PrivacyDialog({ onClose }) {
         If you attach a reference image or drawing, it is stored privately in
         our enquiry drive folder for review alongside your project brief.
       </p>
-      <a className="text-link" href="mailto:rudrapratap@aavoraglobal.in">
-        rudrapratap@aavoraglobal.in
-      </a>
+      <Link className="text-link" to="/request-a-quote" onClick={() => dialogRef.current?.close()}>
+        Submit an enquiry
+      </Link>
     </dialog>
   );
 }
@@ -105,15 +113,16 @@ export default function Layout({ children }) {
                   <NavLink
                     to={item.to}
                     className={({ isActive }) =>
-                      `nav-link${isActive || pathname === "/saudi-tables" ? " is-active" : ""}`
+                      `nav-link${
+                        isActive || pathname.startsWith("/collections") || pathname === "/saudi-tables" || pathname.startsWith("/catalogue")
+                          ? " is-active"
+                          : ""
+                      }`
                     }
                   >
                     {item.label}
                   </NavLink>
                   <div className="nav-submenu" role="menu" aria-label="Collections submenu">
-                    <Link to="/collections" role="menuitem" className="nav-submenu-link">
-                      All Collections
-                    </Link>
                     {item.children.map((sub) => (
                       <Link
                         key={sub.to}
@@ -139,11 +148,8 @@ export default function Layout({ children }) {
             )}
           </div>
           <div className="nav-cta-group">
-            <Link className="nav-cta-outline" to="/catalogue">
-              Explore Catalogue
-            </Link>
-            <Link className="nav-cta" to="/contact">
-              Discuss a Project <ArrowUpRight size={14} aria-hidden="true" />
+            <Link className="nav-cta" to="/request-a-quote">
+              Request a Quote <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </nav>
@@ -166,34 +172,28 @@ export default function Layout({ children }) {
             <h2>Explore</h2>
             <Link to="/">Home</Link>
             <Link to="/collections">Collections</Link>
-            <Link to="/saudi-tables">Saudi Table Collection</Link>
-            <Link to="/catalogue">Product Catalogue</Link>
-            <Link to="/sourcing-solutions">Sourcing Solutions</Link>
-            <Link to="/industries">Industries</Link>
-            <Link to="/about">About Aavora</Link>
+            <Link to="/designers">For Designers</Link>
+            <Link to="/custom-sourcing">Custom Sourcing</Link>
+            <Link to="/project-sourcing">Project Sourcing</Link>
+            <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
           </div>
 
           <div className="footer-nav-block">
-            <h2>Catalogue</h2>
-            {CATALOGUE_CATEGORIES.slice(0, 6).map((cat) => (
-              <Link
-                key={cat.slug}
-                to={`/catalogue?category=${encodeURIComponent(cat.name)}`}
-              >
-                {cat.shortLabel}
-              </Link>
-            ))}
+            <h2>Collections</h2>
+            <Link to="/collections/bone-inlay">Bone Inlay</Link>
+            <Link to="/collections/mother-of-pearl">Mother of Pearl</Link>
+            <Link to="/collections/statement-pieces">Statement Pieces</Link>
+            <Link to="/collections/designer-furniture">Designer Furniture</Link>
+            <Link to="/saudi-tables">Saudi Tables</Link>
+            <Link to="/catalogue">Full Catalogue</Link>
           </div>
 
           <div className="footer-contact-block">
             <h2>Trade Desk</h2>
-            <span>Jodhpur, Rajasthan, India</span>
+            <span>Jodhpur, Rajasthan – India</span>
             <a className="footer-contact-link" href="https://aavoraglobal.in">
-              aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-            <a className="footer-contact-link" href="mailto:rudrapratap@aavoraglobal.in">
-              rudrapratap@aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
+              https://aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
             </a>
             <a
               className="footer-contact-link"
@@ -204,6 +204,9 @@ export default function Layout({ children }) {
               <MessageCircle size={13} aria-hidden="true" />
               WhatsApp: {WHATSAPP_NUMBER_DISPLAY}
             </a>
+            <Link className="footer-contact-link" to="/request-a-quote">
+              Request a Quote <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
