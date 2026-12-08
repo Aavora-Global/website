@@ -42,8 +42,9 @@ export const COMMON_COUNTRIES = [
   "Other",
 ];
 
-export const WHATSAPP_NUMBER_DISPLAY = "+91 7877504554";
-export const WHATSAPP_BASE_URL = "https://wa.me/917877504554";
+export const WHATSAPP_NUMBER_DISPLAY = "+91 7300792827";
+export const WHATSAPP_NUMBER_TELEPHONE = "+91-7300792827";
+export const WHATSAPP_BASE_URL = "https://wa.me/917300792827";
 
 const enquiryEndpoint = import.meta.env.VITE_ENQUIRY_API_URL?.trim();
 const maxReferenceFileBytes = 5 * 1024 * 1024;

@@ -70,5 +70,5 @@ The backend source lives in `apps-script/Code.gs`. It validates required fields 
 
 - **Website:** https://aavoraglobal.in
 - **Email:** rudrapratap@aavoraglobal.in
-- **WhatsApp:** +91 7877504554
+- **WhatsApp:** +91 7300792827
 - **Location:** Jodhpur, Rajasthan, India

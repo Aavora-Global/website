@@ -43,7 +43,7 @@ All 8 routes loaded with zero console errors, zero page errors, zero failed netw
 | Sort (`name-asc`) & Clear Filters | Restore full count sorted A–Z (`Alpha Cabinet` first) | `64` cards restored | PASS |
 | Product Quote Modal | Opens prefilled with selected item & closes via close button | `modal_open: true`, `modal_title: "Alpha Cabinet"`, `modal_closed: true` | PASS |
 | Product Detail Image Gallery | Switch main image when clicking secondary thumbnails | `3` thumbnails rendered on `/catalogue/proctor-curved-sofa`; clicking thumbnail `2` updated main `<img>` `src` | PASS |
-| WhatsApp Pre-filled CTA | Links to `+91 7877504554` with item name and `aavoraglobal.in` link | Contains `https://wa.me/917877504554` | PASS |
+| WhatsApp Pre-filled CTA | Links to `+91 7300792827` with item name and `aavoraglobal.in` link | Contains `https://wa.me/917300792827` | PASS |
 | Mobile Navigation Drawer (`390×844`) | Hamburger button toggles `#primary-navigation.is-open` | `mobile_menu_open: true` | PASS |
 
 ---

@@ -17,7 +17,11 @@ import SeoHead from "../components/SeoHead";
 import ProductCard from "../components/ProductCard";
 import QuoteModal from "../components/QuoteModal";
 import { BrandShowcasePanel } from "../components/BrandLogo";
-import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
+import {
+  WHATSAPP_BASE_URL,
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_NUMBER_TELEPHONE,
+} from "../components/EnquiryForm";
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
 
 const HOME_COLLECTIONS = CATALOGUE_CATEGORIES.slice(0, 7);
@@ -115,7 +119,7 @@ const ORG_JSON_LD = {
     "@type": "ContactPoint",
     contactType: "sales",
     email: "rudrapratap@aavoraglobal.in",
-    telephone: "+91-7877504554",
+    telephone: WHATSAPP_NUMBER_TELEPHONE,
   },
 };
 
@@ -400,7 +404,7 @@ export default function HomePage() {
               rel="noreferrer"
             >
               <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp +91 7877504554
+              WhatsApp {WHATSAPP_NUMBER_DISPLAY}
             </a>
           </div>
         </div>
