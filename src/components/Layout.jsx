@@ -20,7 +20,7 @@ const NAV_ITEMS = [
       { label: "Digital Catalogue", to: "/catalogue" },
     ],
   },
-  { label: "For Designers", to: "/designers" },
+  { label: "For Designers", to: "/for-designers" },
   { label: "Custom Sourcing", to: "/custom-sourcing" },
   { label: "Project Sourcing", to: "/project-sourcing" },
   { label: "About", to: "/about" },
@@ -140,7 +140,13 @@ export default function Layout({ children }) {
                   key={item.to}
                   to={item.to}
                   end={item.to === "/"}
-                  className={({ isActive }) => (isActive ? "nav-link is-active" : "nav-link")}
+                  className={({ isActive }) =>
+                    `nav-link${
+                      isActive || (item.to === "/for-designers" && pathname === "/designers")
+                        ? " is-active"
+                        : ""
+                    }`
+                  }
                 >
                   {item.label}
                 </NavLink>
@@ -172,7 +178,7 @@ export default function Layout({ children }) {
             <h2>Explore</h2>
             <Link to="/">Home</Link>
             <Link to="/collections">Collections</Link>
-            <Link to="/designers">For Designers</Link>
+            <Link to="/for-designers">For Designers</Link>
             <Link to="/custom-sourcing">Custom Sourcing</Link>
             <Link to="/project-sourcing">Project Sourcing</Link>
             <Link to="/about">About</Link>
@@ -223,18 +229,20 @@ export default function Layout({ children }) {
         </div>
       </footer>
 
-      <a
-        className="floating-whatsapp-btn"
-        href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
-          "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement."
-        )}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Quick WhatsApp enquiry with Aavora Global"
-      >
-        <MessageCircle size={17} aria-hidden="true" />
-        <span>WhatsApp</span>
-      </a>
+      {pathname !== "/contact" && pathname !== "/request-a-quote" && (
+        <a
+          className="floating-whatsapp-btn"
+          href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+            "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement."
+          )}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Quick WhatsApp enquiry with Aavora Global"
+        >
+          <MessageCircle size={16} aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      )}
 
       {privacyOpen && <PrivacyDialog onClose={() => setPrivacyOpen(false)} />}
     </>

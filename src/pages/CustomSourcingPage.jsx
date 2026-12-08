@@ -1,6 +1,6 @@
 import { ArrowRight, Compass, MessageCircle, Ruler, ShieldCheck } from "lucide-react";
 import SeoHead from "../components/SeoHead";
-import TradeEnquiryForm from "../components/TradeEnquiryForm";
+import ConsultationWizard from "../components/ConsultationWizard";
 import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
 
 export default function CustomSourcingPage() {
@@ -14,7 +14,7 @@ export default function CustomSourcingPage() {
 
       <section className="page-hero-band">
         <div className="page-hero-inner">
-          <p className="eyebrow hero-eyebrow">CUSTOM &amp; BESPOKE SOURCING</p>
+          <p className="eyebrow">CUSTOM &amp; BESPOKE SOURCING</p>
           <h1>From Photograph or Sketch to Verified Indian Source</h1>
           <p>
             Need a specific console length, oval dining proportion, custom bone-inlay colourway,
@@ -78,10 +78,8 @@ export default function CustomSourcingPage() {
           </p>
         </div>
         <div className="contact-form-wrap">
-          <TradeEnquiryForm
-            defaultInterest="Custom furniture"
-            defaultQuantity="One piece"
-            submitLabel="Request Custom Source Evaluation"
+          <ConsultationWizard
+            defaultPaths={["custom"]}
             formContext="Custom Sourcing Request"
           />
         </div>

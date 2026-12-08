@@ -1,26 +1,36 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Briefcase,
   Building2,
   Compass,
   Download,
-  Globe2,
+  Gem,
+  Home,
+  Hotel,
   Layers3,
   MessageCircle,
-  SlidersHorizontal,
+  Palette,
+  PenTool,
+  Ruler,
   Sparkles,
+  Store,
+  Warehouse,
 } from "lucide-react";
 import SeoHead from "../components/SeoHead";
 import ProductCard from "../components/ProductCard";
 import QuoteModal from "../components/QuoteModal";
-import { BrandShowcasePanel } from "../components/BrandLogo";
+import {
+  IconText,
+  PrimaryButton,
+  SecondaryButton,
+  SectionHeading,
+} from "../components/ui";
 import {
   WHATSAPP_BASE_URL,
-  WHATSAPP_NUMBER_DISPLAY,
   WHATSAPP_NUMBER_TELEPHONE,
 } from "../components/EnquiryForm";
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
@@ -33,74 +43,63 @@ const SOURCING_APPROACH = [
     number: "01",
     title: "Understand buyer requirements",
     description:
-      "Review target product categories, interior style direction, quantities, dimensions, and destination market context.",
+      "Review target product categories, interior style direction, quantities, dimensions, and destination context.",
   },
   {
     number: "02",
-    title: "Identify relevant products and suppliers",
+    title: "Identify relevant products and manufacturing partners",
     description:
-      "Match your brief against curated furniture and interior collections from Indian suppliers.",
+      "Match your brief against curated furniture and artisanal collections vetted through Jodhpur trade networks.",
   },
   {
     number: "03",
-    title: "Discuss specifications and commercial requirements",
+    title: "Align specifications and feasibility",
     description:
-      "Explore material options, finishes, dimensional adaptations, and indicative commercial terms.",
+      "Clarify timber species, inlay patterns, finishes, dimensional adaptations, and indicative commercial terms.",
   },
   {
     number: "04",
-    title: "Coordinate sourcing possibilities",
+    title: "Coordinate single-piece or project sampling",
     description:
-      "Facilitate clear dialogue between international buyers and relevant suppliers for sample or project evaluation.",
-  },
-  {
-    number: "05",
-    title: "Support communication through the sourcing process",
-    description:
-      "Maintain an organized point of contact across product selection, specification alignment, and enquiry follow-up.",
+      "Facilitate clear dialogue for single statement pieces, finish swatches, or multi-room procurement.",
   },
 ];
 
-const INDUSTRIES_LIST = [
-  "Furniture retailers",
-  "Furniture wholesalers",
-  "Hotels and hospitality businesses",
-  "Interior designers",
-  "Architects",
-  "Commercial project businesses",
-  "Residential project buyers",
-];
-
-const WHY_AAVORA = [
+const EDITORIAL_INDUSTRIES = [
   {
-    icon: Globe2,
-    title: "India-based sourcing network",
-    description:
-      "Operating from Jodhpur, Rajasthan, connecting international buyers with Indian furniture suppliers.",
+    icon: Store,
+    title: "Furniture retailers",
+    detail: "Distinctive display collections and small-batch seasonal assortments.",
   },
   {
-    icon: Sparkles,
-    title: "Curated product selection",
-    description:
-      "Source-verified furniture and decorative pieces presented with clear materials and dimensions.",
+    icon: Warehouse,
+    title: "Furniture wholesalers",
+    detail: "Category-wide wood, metal, and artisanal craft sourcing programs.",
   },
   {
-    icon: Layers3,
-    title: "Multiple furniture categories",
-    description:
-      "Eight structured collections spanning hospitality, residential, dining, bedroom, office, and décor.",
+    icon: Hotel,
+    title: "Hotels and hospitality",
+    detail: "Guestroom tables, lobby statement consoles, and lounge seating.",
   },
   {
-    icon: SlidersHorizontal,
-    title: "Custom requirement discussions",
-    description:
-      "Discuss dimension adjustments, finishes, and material combinations per project brief.",
+    icon: Palette,
+    title: "Interior designers",
+    detail: "Moodboard-matched focal pieces without container minimums.",
   },
   {
-    icon: Compass,
-    title: "Buyer-oriented sourcing approach",
-    description:
-      "Focused on clarity, honest specification presentation, and responsive B2B communication.",
+    icon: PenTool,
+    title: "Architects",
+    detail: "Proportion-accurate custom pieces aligned with spatial elevations.",
+  },
+  {
+    icon: Briefcase,
+    title: "Commercial projects",
+    detail: "Restaurants, offices, clinics, and hospitality lounges.",
+  },
+  {
+    icon: Home,
+    title: "Residential projects",
+    detail: "Private villas, penthouses, and bespoke dining or living focal pieces.",
   },
 ];
 
@@ -110,7 +109,7 @@ const ORG_JSON_LD = {
   name: "Aavora Global",
   url: "https://aavoraglobal.in",
   description:
-    "India-based international furniture sourcing and trade intermediary connecting global buyers with Indian furniture suppliers.",
+    "India-based international furniture sourcing and trade intermediary connecting global buyers with Indian furniture partners.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Jodhpur",
@@ -124,19 +123,18 @@ const ORG_JSON_LD = {
   },
 };
 
-const fadeUp = {
-  initial: { opacity: 0, y: 18 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.14 },
-  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-};
-
 const HERO_WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
   "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement."
 )}`;
 
+const FALLBACK_HERO_IMG =
+  "/images/products/rajputana-solid-wood-bar-cabinet-with-brass-work-single-door/01.webp";
+
 export default function HomePage() {
   const [quoteProduct, setQuoteProduct] = useState(null);
+  const [heroSrc, setHeroSrc] = useState(
+    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85"
+  );
   const featuredProducts = activeProducts.filter((p) => p.featured).slice(0, 8);
 
   return (
@@ -148,17 +146,22 @@ export default function HomePage() {
         jsonLd={ORG_JSON_LD}
       />
 
-      {/* Full-Screen Hero */}
+      {/* 1. Premium Hero */}
       <section className="hero" aria-labelledby="hero-title">
         <img
           className="hero-image"
-          src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85"
+          src={heroSrc}
+          onError={() => {
+            if (heroSrc !== FALLBACK_HERO_IMG) setHeroSrc(FALLBACK_HERO_IMG);
+          }}
           alt="Sunlit architectural interior with natural wood and upholstered furniture"
           fetchPriority="high"
         />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="eyebrow hero-eyebrow">CURATED FURNITURE &amp; ARTISANAL SOURCING FROM INDIA</p>
+          <p className="eyebrow hero-eyebrow">
+            CURATED FURNITURE &amp; ARTISANAL SOURCING FROM INDIA
+          </p>
           <h1 id="hero-title">
             Furniture &amp; Artisanal Sourcing from India
           </h1>
@@ -167,131 +170,144 @@ export default function HomePage() {
             interior designers, architects, hospitality projects and premium buyers worldwide.
           </p>
           <div className="hero-actions">
-            <Link className="button button-light" to="/collections">
-              Explore Collections <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link className="button button-outline" to="/contact">
-              Discuss Your Requirements <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              className="button button-outline"
+            <PrimaryButton tone="light" to="/collections">
+              <IconText>Explore Collections</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
+            </PrimaryButton>
+            <SecondaryButton tone="light-outline" to="/request-a-quote">
+              <IconText>Discuss Your Requirements</IconText>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </SecondaryButton>
+            <SecondaryButton
+              tone="light-outline"
               href={HERO_WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
             >
-              <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp
-            </a>
+              <IconText icon={MessageCircle} iconSize={15}>
+                WhatsApp
+              </IconText>
+            </SecondaryButton>
           </div>
         </div>
-        <a className="hero-scroll" href="#introduction" aria-label="Scroll to introduction">
-          <span>Discover Aavora</span>
-          <ArrowDown size={15} aria-hidden="true" />
+        <a className="hero-scroll" href="#sourcing-approach" aria-label="Scroll to sourcing approach">
+          <IconText icon={ArrowDown} iconSize={14}>
+            Discover Aavora
+          </IconText>
         </a>
       </section>
 
-      {/* A. Introduction */}
-      <motion.section {...fadeUp} className="about-section section-pad" id="introduction">
-        <BrandShowcasePanel />
-        <div className="about-copy">
-          <p className="eyebrow">A thoughtful point of connection</p>
-          <h2>Connecting global buyers with Indian furniture partners.</h2>
-          <div className="about-body">
-            <p>
-              Based in Jodhpur, Rajasthan, Aavora Global operates as an international
-              furniture sourcing and trade partner focused on project-based sourcing
-              solutions and curated furniture collections.
-            </p>
-            <p>
-              Whether you are sourcing for retail assortments, residential developments,
-              commercial interiors, or hospitality spaces, we coordinate buyer requirements
-              with relevant Indian manufacturing and artisanal sourcing partners across solid wood,
-              bone inlay, mother-of-pearl, rattan, and upholstered silhouettes.
-            </p>
-          </div>
-          <div className="inline-actions">
-            <Link className="text-link" to="/about">
-              About Aavora Global <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link className="text-link" to="/sourcing-solutions">
-              Sourcing Solutions <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+      {/* 2. Sourcing Approach */}
+      <section
+        className="custom-section home-section"
+        id="sourcing-approach"
+        aria-labelledby="sourcing-approach-heading"
+      >
+        <div className="custom-image">
+          <img
+            src="/images/products/rajputana-solid-wood-bar-cabinet-with-brass-work-single-door/01.webp"
+            alt="Solid wood cabinet with brass detailing coordinated through Indian craft workshops"
+            loading="lazy"
+          />
+          <div className="image-caption">
+            <span>Our Sourcing Approach</span>
+            <span>Jodhpur · India</span>
           </div>
         </div>
-      </motion.section>
+        <div className="custom-content">
+          <p className="eyebrow">Our Sourcing Approach</p>
+          <h2 id="sourcing-approach-heading">
+            Connecting Global Buyers with Indian Furniture.
+          </h2>
+          <p className="custom-copy">
+            Aavora Global operates as an international furniture sourcing and trade partner
+            based in Jodhpur, Rajasthan. We coordinate buyer requirements with relevant
+            Indian furniture and artisanal sourcing partners across residential, hospitality,
+            and commercial interiors.
+          </p>
 
-      {/* A2. One Piece. Distinctive Character. + Four Strategic Collections */}
-      <motion.section {...fadeUp} className="one-piece-band section-pad" aria-labelledby="one-piece-heading">
-        <div className="one-piece-grid">
-          <div>
-            <p className="eyebrow">SINGLE PIECE · SMALL BATCH · PROJECT SOURCING</p>
-            <h2 id="one-piece-heading">ONE PIECE. DISTINCTIVE CHARACTER.</h2>
-            <p className="about-body">
-              Aavora Global supports single-piece statement sourcing—enabling interior
-              designers, architects, and private project clients to source one focal
-              bone-inlay console, mother-of-pearl cabinet, or handcrafted mirror directly
-              from India without minimum container requirements.
-            </p>
-            <div className="inline-actions">
-              <Link className="button button-forest" to="/collections/statement-pieces">
-                Explore Statement Pieces <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link className="button button-dark" to="/request-a-quote?quantity=One%20piece">
-                Request Single-Piece Quote <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="one-piece-visual">
-            <img
-              src="/images/products/aztec-noir-geometric-inlay-console-table/01.webp"
-              alt="Geometric bone inlay entryway console table sourced individually from India"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div className="strategic-grid-4" style={{ marginTop: "48px" }}>
-          {STRATEGIC_COLLECTIONS.map((col) => (
-            <article className="editorial-info-card strategic-col-card" key={col.slug}>
-              <Link to={col.path} className="strategic-col-thumb">
-                <img src={col.heroImage} alt={`${col.title} collection`} loading="lazy" />
-                <span className="editorial-card-num" style={{ position: "absolute", top: "10px", left: "10px", background: "rgba(247,245,240,0.92)", padding: "3px 8px", margin: 0 }}>{col.number}</span>
-              </Link>
-              <h3>
-                <Link to={col.path}>{col.title}</Link>
-              </h3>
-              <p>{col.summary}</p>
-              <div style={{ marginTop: "14px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
-                <Link className="text-link" to={col.path}>
-                  View Collection <ArrowRight size={14} aria-hidden="true" />
-                </Link>
+          <div className="process-list">
+            {SOURCING_APPROACH.map((step) => (
+              <div className="process-step" key={step.number}>
+                <span className="process-number">{step.number}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
               </div>
-            </article>
-          ))}
-        </div>
-      </motion.section>
+            ))}
+          </div>
 
-      {/* B. Featured Collections */}
-      <motion.section {...fadeUp} className="collections-section section-pad" id="collections">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Curated Furniture Collections</p>
-            <h2>
-              Explore collections
-              <br />
-              by space and craft.
-            </h2>
-          </div>
-          <div className="section-heading-aside">
-            <p className="section-intro">
-              Select a category to browse source-verified designs in our digital showroom.
-            </p>
-            <Link className="text-link" to="/collections">
-              View all 8 collections <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+          <div className="inline-actions">
+            <PrimaryButton to="/sourcing-solutions">
+              <IconText>Explore Sourcing Solutions</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
+            </PrimaryButton>
+            <SecondaryButton to="/about">
+              <IconText>About Aavora Global</IconText>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </SecondaryButton>
           </div>
         </div>
+      </section>
+
+      {/* 3. Who We Work With (Redesigned Editorial Industry Layout) */}
+      <section
+        className="industries-editorial-section section-pad-compact"
+        id="industries"
+        aria-labelledby="industries-heading"
+      >
+        <SectionHeading
+          eyebrow="Who We Work With"
+          title="Tailored for Global Trade & Interior Professionals."
+          id="industries-heading"
+          intro="Structured sourcing coordination for private residential schemes, hospitality procurement teams, and retail buyers worldwide."
+          action={
+            <Link className="text-link" to="/industries">
+              <IconText>Explore Buyer Sectors</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          }
+        />
+
+        <div className="editorial-industry-grid">
+          {EDITORIAL_INDUSTRIES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.title}
+                to="/industries"
+                className="editorial-industry-item"
+              >
+                <div className="editorial-industry-head">
+                  <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+                  <h3>{item.title}</h3>
+                </div>
+                <p>{item.detail}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. Selected Furniture Collections */}
+      <section
+        className="collections-section section-pad"
+        id="collections"
+        aria-labelledby="collections-heading"
+      >
+        <SectionHeading
+          eyebrow="Selected Furniture Collections"
+          title="Explore collections by space and craft."
+          id="collections-heading"
+          intro="Browse eight structured furniture and decor categories across Jodhpur solid timber, metal detailing, and handcrafted surfaces."
+          action={
+            <Link className="text-link" to="/collections">
+              <IconText>View all 8 collections</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          }
+        />
 
         <div className="collection-grid">
           {HOME_COLLECTIONS.map((item) => (
@@ -304,7 +320,7 @@ export default function HomePage() {
                 <img src={item.image} alt={`${item.name} showcase`} loading="lazy" />
                 <span className="collection-number">{item.number}</span>
                 <span className="collection-arrow" aria-hidden="true">
-                  <ArrowUpRight size={18} />
+                  <ArrowUpRight size={17} />
                 </span>
               </Link>
               <div className="collection-info">
@@ -319,38 +335,285 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </motion.section>
 
-      {/* B2. Saudi Table Collection Promotional Section */}
-      <motion.section {...fadeUp} className="saudi-promo-section section-pad" aria-labelledby="saudi-promo-heading">
-        <div className="saudi-promo-grid">
-          <div className="saudi-promo-copy">
-            <p className="eyebrow">SAUDI TABLE COLLECTION</p>
-            <p className="arabic-eyebrow" lang="ar" dir="rtl">
-              مجموعة الطاولات المختارة للمملكة العربية السعودية
-            </p>
-            <h2 id="saudi-promo-heading">Tables Crafted to Shape the Space</h2>
+        {/* Selected Showroom Pieces */}
+        <div className="showroom-subsection">
+          <SectionHeading
+            eyebrow="Digital Furniture Showroom"
+            title="Selected pieces from our active catalogue."
+            action={
+              <PrimaryButton to="/catalogue">
+                <IconText>Explore Full Catalogue ({activeProducts.length})</IconText>
+                <ArrowRight size={15} aria-hidden="true" />
+              </PrimaryButton>
+            }
+          />
+
+          <div className="products-grid">
+            {featuredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                priority
+                onEnquire={setQuoteProduct}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Bone-Inlay & Mother-of-Pearl Feature Section */}
+      <section
+        className="craft-feature-section section-pad-compact"
+        id="bone-inlay-feature"
+        aria-labelledby="craft-feature-heading"
+      >
+        <SectionHeading
+          eyebrow="Artisanal Heritage Crafts"
+          title="Bone Inlay & Mother-of-Pearl Craftsmanship."
+          id="craft-feature-heading"
+          intro="Hand-cut camel bone and natural mother-of-pearl pieces set over seasoned timber framing, coordinated individually or for hospitality suites after workshop verification."
+        />
+
+        <div className="craft-duo-grid">
+          <article className="craft-duo-card">
+            <Link to="/collections/bone-inlay" className="craft-duo-media">
+              <img
+                src="/images/saudi-tables/aztec-noir-geometric-inlay-console-table/01.webp"
+                alt="Handcrafted geometric bone inlay console table"
+                loading="lazy"
+              />
+            </Link>
+            <div className="craft-duo-body">
+              <p className="eyebrow">Signature Surface Craft</p>
+              <h3>Bone Inlay Furniture</h3>
+              <p>
+                Intricate floral, stripes, chevron, and geometric patterns inlaid by Rajasthan
+                artisans for consoles, coffee tables, bedside chests, and framed mirrors.
+              </p>
+              <Link className="text-link" to="/collections/bone-inlay">
+                <IconText>Explore Bone Inlay Collection</IconText>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+
+          <article className="craft-duo-card">
+            <Link to="/collections/mother-of-pearl" className="craft-duo-media">
+              <img
+                src="/images/saudi-tables/cleo-noor-inlay-coffee-table/01.webp"
+                alt="Luminous mother-of-pearl inlay coffee table"
+                loading="lazy"
+              />
+            </Link>
+            <div className="craft-duo-body">
+              <p className="eyebrow">Luminous Shell Craft</p>
+              <h3>Mother-of-Pearl Collection</h3>
+              <p>
+                Warm neutral and opalescent shell inlay accents tailored for understated luxury
+                living rooms, master suites, boutique salons, and formal majlis interiors.
+              </p>
+              <Link className="text-link" to="/collections/mother-of-pearl">
+                <IconText>Explore Mother of Pearl</IconText>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 6. Individual Statement Pieces */}
+      <section
+        className="one-piece-band section-pad"
+        id="statement-pieces"
+        aria-labelledby="one-piece-heading"
+      >
+        <div className="one-piece-grid">
+          <div>
+            <p className="eyebrow">SINGLE PIECE · FOCAL ACCENTS · SMALL BATCH</p>
+            <h2 id="one-piece-heading">Individual Statement Pieces.</h2>
             <p className="about-body">
-              Explore a curated selection of dining, coffee, console and occasional tables
-              sourced through India&apos;s furniture network for residential, hospitality and
-              commercial interiors in Saudi Arabia.
+              Aavora Global supports single-piece statement sourcing—allowing interior
+              designers, architects, and private residential projects to source one focal
+              bone-inlay console, mother-of-pearl cabinet, or architectural mirror directly
+              from India without container minimums.
             </p>
             <div className="inline-actions">
-              <Link className="button button-forest" to="/saudi-tables">
-                Explore Collection <ArrowRight size={15} aria-hidden="true" />
+              <PrimaryButton to="/collections/statement-pieces">
+                <IconText>Explore Statement Pieces</IconText>
+                <ArrowRight size={15} aria-hidden="true" />
+              </PrimaryButton>
+              <SecondaryButton to="/request-a-quote?paths=statement">
+                <IconText>Request Single-Piece Quote</IconText>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </SecondaryButton>
+            </div>
+          </div>
+
+          <div className="one-piece-visual">
+            <img
+              src="/images/saudi-tables/aurelio-sculptural-inlay-console-table/01.webp"
+              alt="Sculptural statement console sourced individually from India"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="strategic-grid-4">
+          {STRATEGIC_COLLECTIONS.map((col) => (
+            <article className="editorial-info-card strategic-col-card" key={col.slug}>
+              <Link to={col.path} className="strategic-col-thumb">
+                <img src={col.heroImage} alt={`${col.title} collection`} loading="lazy" />
+                <span className="editorial-card-badge">{col.number}</span>
               </Link>
-              <a
-                className="button button-dark"
-                href="/catalogues/aavora-saudi-table-collection.pdf"
-                download="Aavora-Global-Saudi-Table-Collection.pdf"
+              <h3>
+                <Link to={col.path}>{col.title}</Link>
+              </h3>
+              <p>{col.summary}</p>
+              <Link className="text-link" to={col.path}>
+                <IconText>View Collection</IconText>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. For Designers Section */}
+      <section
+        className="home-band-light section-pad-compact"
+        id="for-designers"
+        aria-labelledby="for-designers-heading"
+      >
+        <div className="about-section">
+          <div className="about-visual-frame">
+            <img
+              src="/images/saudi-tables/jordan-oval-inlay-coffee-table/01.webp"
+              alt="Handcrafted oval coffee table curated for interior designer schemes"
+              loading="lazy"
+            />
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow">FOR INTERIOR DESIGNERS &amp; ARCHITECTS</p>
+            <h2 id="for-designers-heading">
+              A Dedicated India Sourcing Partner Behind Your Studio.
+            </h2>
+            <div className="about-body">
+              <p>
+                Whether specifying a hero table for a residential penthouse or assembling a
+                cohesive room schedule for a hospitality project, Aavora Global saves studio
+                procurement hours with clear material checks, custom dimension reviews, and
+                transparent coordination from Jodhpur.
+              </p>
+            </div>
+            <div className="inline-actions">
+              <PrimaryButton to="/for-designers">
+                <IconText>Explore For Designers</IconText>
+                <ArrowRight size={15} aria-hidden="true" />
+              </PrimaryButton>
+              <SecondaryButton
+                href="/catalogues/aavora-designer-trade-collection.pdf"
+                download="Aavora-Global-Designer-Trade-Collection.pdf"
               >
-                Download Catalogue <Download size={15} aria-hidden="true" />
-              </a>
+                <IconText icon={Download} iconSize={15}>
+                  Designer Trade PDF
+                </IconText>
+              </SecondaryButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Custom Sourcing */}
+      <section
+        className="home-band-surface section-pad-compact"
+        id="custom-sourcing"
+        aria-labelledby="custom-sourcing-heading"
+      >
+        <div className="two-col-trade-grid">
+          <div className="editorial-info-card">
+            <p className="eyebrow">BESPOKE DIMENSIONS &amp; FINISHES</p>
+            <h2 id="custom-sourcing-heading" className="editorial-h2">
+              Custom Sourcing from Photograph or Sketch.
+            </h2>
+            <p className="about-body" style={{ marginTop: "12px" }}>
+              Need a custom dining table length, adapted console depth, specific timber stain,
+              or tailored bone-inlay colourway? Share your elevation, reference photograph, or
+              material note and our team checks manufacturing feasibility directly with Indian
+              artisans and timber workshops.
+            </p>
+            <div className="inline-actions">
+              <PrimaryButton to="/custom-sourcing">
+                <IconText icon={Ruler} iconSize={15}>
+                  Explore Custom Sourcing
+                </IconText>
+                <ArrowRight size={15} aria-hidden="true" />
+              </PrimaryButton>
+            </div>
+          </div>
+
+          <div className="editorial-cards-grid editorial-cards-2">
+            <article className="editorial-info-card">
+              <span className="editorial-card-num">01</span>
+              <h3>Upload Moodboard or Sketch</h3>
+              <p>
+                Share reference pulls, dimensions, or architect CAD drawings through our 3-step
+                consultation intake.
+              </p>
+            </article>
+            <article className="editorial-info-card">
+              <span className="editorial-card-num">02</span>
+              <h3>Workshop Feasibility Check</h3>
+              <p>
+                We confirm timber seasoning, inlay geometry, joinery structure, and finish matching
+                before sampling.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Project Sourcing & Saudi Tables Collection */}
+      <section
+        className="saudi-promo-section section-pad-compact"
+        id="project-sourcing"
+        aria-labelledby="project-sourcing-heading"
+      >
+        <div className="saudi-promo-grid">
+          <div className="saudi-promo-copy">
+            <p className="eyebrow">HOSPITALITY · VILLAS · REGIONAL PROJECTS</p>
+            <p className="arabic-eyebrow" lang="ar" dir="rtl">
+              تجهيز المشاريع والطاولات المختارة
+            </p>
+            <h2 id="project-sourcing-heading">
+              Project Sourcing &amp; Curated Table Collections
+            </h2>
+            <p className="about-body">
+              Coordinate multi-room villa packages, hotel guestroom tables, restaurant
+              assortments, and Saudi Arabia market-ready dining, majlis coffee, and console
+              tables through India&apos;s manufacturing network.
+            </p>
+            <div className="inline-actions">
+              <PrimaryButton to="/project-sourcing">
+                <IconText icon={Layers3} iconSize={15}>
+                  Explore Project Sourcing
+                </IconText>
+                <ArrowRight size={15} aria-hidden="true" />
+              </PrimaryButton>
+              <SecondaryButton to="/saudi-tables">
+                <IconText icon={Building2} iconSize={15}>
+                  Saudi Table Collection
+                </IconText>
+              </SecondaryButton>
             </div>
           </div>
 
           <div className="saudi-promo-mosaic">
-            <Link to="/saudi-tables" className="saudi-mosaic-main" aria-label="Explore Saudi Dining Tables">
+            <Link
+              to="/saudi-tables"
+              className="saudi-mosaic-main"
+              aria-label="Explore Saudi Dining Tables"
+            >
               <img
                 src="/images/saudi-tables/tisbury-8-seater-dining-table/01.webp"
                 alt="Tisbury 8 Seater solid wood dining table"
@@ -359,7 +622,11 @@ export default function HomePage() {
               <span>Dining Tables</span>
             </Link>
             <div className="saudi-mosaic-stack">
-              <Link to="/saudi-tables" className="saudi-mosaic-tile" aria-label="Explore Saudi Coffee Tables">
+              <Link
+                to="/saudi-tables"
+                className="saudi-mosaic-tile"
+                aria-label="Explore Saudi Coffee Tables"
+              >
                 <img
                   src="/images/saudi-tables/cleo-noor-inlay-coffee-table/01.webp"
                   alt="Cleo Noor geometric inlay coffee table"
@@ -367,7 +634,11 @@ export default function HomePage() {
                 />
                 <span>Coffee &amp; Majlis Tables</span>
               </Link>
-              <Link to="/saudi-tables" className="saudi-mosaic-tile" aria-label="Explore Saudi Console Tables">
+              <Link
+                to="/saudi-tables"
+                className="saudi-mosaic-tile"
+                aria-label="Explore Saudi Console Tables"
+              >
                 <img
                   src="/images/saudi-tables/aztec-noir-geometric-inlay-console-table/01.webp"
                   alt="Aztec Noir inlay entryway console table"
@@ -378,162 +649,40 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* C. Our Sourcing Approach */}
-      <motion.section {...fadeUp} className="custom-section">
-        <div className="custom-image">
-          <img
-            src="/images/products/rajputana-solid-wood-bar-cabinet-with-brass-work-single-door/01.webp"
-            alt="Solid wood bar cabinet with traditional brass panel detailing"
-            loading="lazy"
-          />
-          <div className="image-caption">
-            <span>Our Sourcing Approach</span>
-            <span>Jodhpur · India</span>
-          </div>
-        </div>
-        <div className="custom-content">
-          <p className="eyebrow">Our Sourcing Approach</p>
-          <h2>Connecting Global Buyers with Indian Furniture.</h2>
-          <p className="custom-copy">
-            Aavora Global operates as an international furniture sourcing and trade partner
-            based in Jodhpur, Rajasthan. We coordinate buyer requirements with relevant
-            Indian furniture and artisanal sourcing partners across residential, hospitality,
-            and commercial interiors—spanning bone inlay, mother-of-pearl, solid wood,
-            statement handicrafts, and bespoke specifications.
-          </p>
-
-          <div className="process-list">
-            {SOURCING_APPROACH.map((step) => (
-              <div className="process-step" key={step.number}>
-                <span className="process-number">{step.number}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="inline-actions" style={{ marginTop: "24px" }}>
-            <Link className="button button-forest" to="/sourcing-solutions">
-              Explore Sourcing Solutions <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link className="button button-dark" to="/contact">
-              Discuss Your Requirements <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* D. Industries We Serve */}
-      <motion.section {...fadeUp} className="industries-band section-pad">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Who We Work With</p>
-            <h2>
-              Tailored for global trade
-              <br />
-              &amp; interior professionals.
-            </h2>
-          </div>
-          <Link className="text-link" to="/industries">
-            Explore Industries <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="industries-pills">
-          {INDUSTRIES_LIST.map((ind) => (
-            <Link key={ind} to="/industries" className="industry-pill">
-              <Building2 size={15} aria-hidden="true" />
-              <span>{ind}</span>
-            </Link>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* E. Featured Products */}
-      <motion.section {...fadeUp} className="featured-products-section section-pad">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Digital Furniture Showroom</p>
-            <h2>
-              Selected pieces from
-              <br />
-              our active catalogue.
-            </h2>
-          </div>
-          <Link className="button button-forest" to="/catalogue">
-            Explore Full Catalogue ({activeProducts.length}) <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="products-grid">
-          {featuredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onEnquire={setQuoteProduct}
-            />
-          ))}
-        </div>
-      </motion.section>
-
-      {/* F. Why Work With Aavora */}
-      <motion.section {...fadeUp} className="why-section section-pad">
-        <div className="why-heading">
-          <p className="eyebrow">Why Work With Aavora</p>
-          <h2>
-            Clarity, curation, and
-            <br />
-            buyer-focused sourcing.
-          </h2>
-        </div>
-        <div className="capability-grid capability-grid-5">
-          {WHY_AAVORA.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <article className="capability-card" key={item.title}>
-                <span className="capability-number">0{index + 1}</span>
-                <div className="capability-icon" aria-hidden="true">
-                  <Icon size={20} strokeWidth={1.4} />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            );
-          })}
-        </div>
-      </motion.section>
-
-      {/* G. Final CTA */}
-      <motion.section {...fadeUp} className="final-cta-band section-pad">
+      {/* 10. Final Enquiry CTA */}
+      <section className="final-cta-band section-pad" aria-labelledby="final-cta-heading">
         <div className="final-cta-inner">
           <p className="eyebrow hero-eyebrow">International Sourcing Desk</p>
-          <h2>Let&apos;s Find the Right Furniture for Your Market.</h2>
+          <h2 id="final-cta-heading">Let&apos;s Find the Right Furniture for Your Market.</h2>
           <p>
             Share your project brief, selected catalogue items, or custom specifications.
             Our team in Jodhpur coordinates with relevant sourcing partners and guides you
             through the next steps.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
-            <Link className="button button-light" to="/collections">
-              Explore Collections <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link className="button button-outline" to="/contact">
-              Discuss Your Requirements <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              className="button button-outline"
+            <PrimaryButton tone="light" to="/request-a-quote">
+              <IconText>Start a Sourcing Enquiry</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
+            </PrimaryButton>
+            <SecondaryButton tone="light-outline" to="/contact">
+              <IconText>Contact Desk</IconText>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </SecondaryButton>
+            <SecondaryButton
+              tone="light-outline"
               href={HERO_WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
             >
-              <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp
-            </a>
+              <IconText icon={MessageCircle} iconSize={15}>
+                WhatsApp
+              </IconText>
+            </SecondaryButton>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       <QuoteModal product={quoteProduct} onClose={() => setQuoteProduct(null)} />
     </>

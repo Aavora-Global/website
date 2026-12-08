@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Compass, Download, Layers3, MessageCircle, Ruler, Sparkles } from "lucide-react";
 import SeoHead from "../components/SeoHead";
-import TradeEnquiryForm from "../components/TradeEnquiryForm";
+import ConsultationWizard from "../components/ConsultationWizard";
 import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
 
 const DESIGNER_SUPPORT_PILLARS = [
@@ -27,7 +27,7 @@ export default function DesignersPage() {
 
       <section className="page-hero-band">
         <div className="page-hero-inner">
-          <p className="eyebrow hero-eyebrow">FOR INTERIOR DESIGNERS, ARCHITECTS &amp; FF&amp;E STUDIOS</p>
+          <p className="eyebrow">FOR INTERIOR DESIGNERS, ARCHITECTS &amp; FF&amp;E STUDIOS</p>
           <h1>A Sourcing Partner Behind Your Design Vision</h1>
           <p>
             From sourcing a single bone-inlay console for a private residence to coordinating
@@ -140,11 +140,8 @@ export default function DesignersPage() {
         </div>
 
         <div className="contact-form-wrap">
-          <TradeEnquiryForm
-            defaultBuyerType="Interior designer"
-            defaultInterest="Bone inlay"
-            defaultQuantity="One piece"
-            submitLabel="Submit Your Design Requirement"
+          <ConsultationWizard
+            defaultPaths={["project", "statement"]}
             formContext="For Designers & Trade Registration"
           />
         </div>

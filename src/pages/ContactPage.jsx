@@ -18,11 +18,11 @@ export default function ContactPage() {
 
       <section className="page-hero-band">
         <div className="page-hero-inner">
-          <p className="eyebrow hero-eyebrow">PRIVATE SOURCING CONSULTATION</p>
-          <h1>Let&apos;s Find the Right Piece.</h1>
+          <p className="eyebrow">PRIVATE SOURCING CONSULTATION</p>
+          <h1>Tell Us What You Have in Mind.</h1>
           <p>
-            Tell us what you have in mind. Whether it is one distinctive piece or a
-            complete project, we&apos;ll help you explore the possibilities.
+            From one distinctive piece to a complete furnishing requirement, let&apos;s
+            explore the possibilities.
           </p>
         </div>
       </section>
@@ -31,7 +31,7 @@ export default function ContactPage() {
         <div className="contact-intro">
           <p className="eyebrow">Direct Trade Desk</p>
           <div className="contact-brand-header">
-            <BrandLockup staticBlock />
+            <BrandLockup staticBlock wordmarkOnly />
             <h2 className="sr-only">AAVORA GLOBAL</h2>
           </div>
           <p>

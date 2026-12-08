@@ -113,13 +113,15 @@ function doPost(event) {
 }
 
 function validateEnquiry_(params) {
+  const rawBuyerType = optionalText_(params.buyerType, 100);
+  const rawCategory = optionalText_(params.category, 100);
   const enquiry = {
     fullName: requiredText_(params.fullName, "Full name", 160),
-    companyName: requiredText_(params.companyName, "Company name", 200),
+    companyName: optionalText_(params.companyName, 200) || "Private / Not specified",
     email: requiredText_(params.email, "Business email", 254),
     country: requiredText_(params.country, "Country", 100),
-    buyerType: requiredText_(params.buyerType, "Buyer type", 100),
-    category: requiredText_(params.category, "Furniture category", 100),
+    buyerType: BUYER_TYPES.indexOf(rawBuyerType) !== -1 ? rawBuyerType : "Other",
+    category: FURNITURE_CATEGORIES.indexOf(rawCategory) !== -1 ? rawCategory : "Multiple Categories",
     phone: optionalText_(params.phone, 80),
     quantity: optionalText_(params.quantity, 100),
     budget: optionalText_(params.budget, 150),
@@ -128,12 +130,6 @@ function validateEnquiry_(params) {
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
     throw new Error("Invalid business email.");
-  }
-  if (BUYER_TYPES.indexOf(enquiry.buyerType) === -1) {
-    throw new Error("Invalid buyer type.");
-  }
-  if (FURNITURE_CATEGORIES.indexOf(enquiry.category) === -1) {
-    throw new Error("Invalid furniture category.");
   }
   if (params.consent !== "on" && params.consent !== "true") {
     throw new Error("Contact consent is required.");

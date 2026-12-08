@@ -60,6 +60,7 @@ export default function App() {
         <Route path="/collections/statement-pieces" element={<StatementPiecesPage />} />
         <Route path="/collections/designer-furniture" element={<DesignerFurniturePage />} />
         <Route path="/saudi-tables" element={<SaudiTablesPage />} />
+        <Route path="/for-designers" element={<DesignersPage />} />
         <Route path="/designers" element={<DesignersPage />} />
         <Route path="/custom-sourcing" element={<CustomSourcingPage />} />
         <Route path="/project-sourcing" element={<ProjectSourcingPage />} />

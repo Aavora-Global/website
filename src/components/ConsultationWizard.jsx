@@ -19,11 +19,12 @@ import {
   isAppsScriptResponseOrigin,
   WHATSAPP_BASE_URL,
 } from "./EnquiryForm";
+import { EnquiryOption, IconText, PrimaryButton, SecondaryButton } from "./ui";
 
 const STEP_ONE_OPTIONS = [
   {
     id: "statement",
-    label: "A statement piece",
+    label: "One statement piece",
     hint: "Single bone-inlay console, mirror, cabinet, or table",
     icon: Sparkles,
   },
@@ -35,7 +36,7 @@ const STEP_ONE_OPTIONS = [
   },
   {
     id: "custom",
-    label: "Custom-made furniture",
+    label: "Custom furniture",
     hint: "Tailored dimensions, finish, or drawing-led sourcing",
     icon: PencilRuler,
   },
@@ -47,7 +48,7 @@ const STEP_ONE_OPTIONS = [
   },
   {
     id: "hospitality",
-    label: "Hospitality / commercial sourcing",
+    label: "Hospitality or commercial sourcing",
     hint: "Hotel guestrooms, lobbies, restaurants, lounges",
     icon: Building2,
   },
@@ -121,14 +122,20 @@ function mapAppsScriptCategory(categories, statementCat) {
   return "Multiple Categories";
 }
 
-export default function ConsultationWizard() {
+export default function ConsultationWizard({
+  defaultPaths = ["statement"],
+  defaultProduct = "",
+  defaultCategory = "",
+  formContext = "",
+}) {
+  const validDefaultPaths = Array.isArray(defaultPaths) && defaultPaths.length > 0 ? defaultPaths : ["statement"];
   const [step, setStep] = useState(1);
-  const [selectedPaths, setSelectedPaths] = useState(["statement"]);
+  const [selectedPaths, setSelectedPaths] = useState(validDefaultPaths);
   const [stepError, setStepError] = useState("");
 
   // Step 2 contextual answers
-  const [statementCat, setStatementCat] = useState("");
-  const [statementQty, setStatementQty] = useState("1 piece");
+  const [statementCat, setStatementCat] = useState(defaultCategory);
+  const [statementQty, setStatementQty] = useState("One piece");
   const [projectType, setProjectType] = useState("");
   const [projectCategories, setProjectCategories] = useState([]);
   const [projectScale, setProjectScale] = useState("");
@@ -180,7 +187,7 @@ export default function ConsultationWizard() {
         sigRef.current = "";
         setSubmitStatus("success");
         setSubmitMsg(
-          "Thank you. Your enquiry has reached our sourcing desk. We'll review your requirements and get back to you.",
+          "Thank you. Your enquiry has reached our sourcing desk. Our team will review your requirements and get back to you.",
         );
         return;
       }
@@ -282,7 +289,8 @@ export default function ConsultationWizard() {
         (o) => o.label,
       );
       const detailLines = [
-        "[3-Step Consultation Enquiry]",
+        formContext ? `[Consultation: ${formContext}]` : "[3-Step Consultation Enquiry]",
+        defaultProduct ? `Selected Piece: ${defaultProduct}` : "",
         `Looking For: ${selectedLabels.join(", ")}`,
         statementCat ? `Statement Category: ${statementCat}` : "",
         hasStatement && statementQty ? `Statement Quantity: ${statementQty}` : "",
@@ -379,7 +387,7 @@ export default function ConsultationWizard() {
     return (
       <div className="wizard-confirmation" role="status" aria-live="polite">
         <span className="wizard-step-badge">03 / 03 · ENQUIRY RECEIVED</span>
-        <h3>Thank you. Your enquiry has reached our sourcing desk.</h3>
+        <h3>Enquiry Received.</h3>
         <p>{submitMsg}</p>
         <div className="inline-actions">
           <button
@@ -433,28 +441,16 @@ export default function ConsultationWizard() {
         <div className="wizard-panel">
           <p className="wizard-hint">Select one or more options that best match your requirement.</p>
           <div className="wizard-tiles-grid">
-            {STEP_ONE_OPTIONS.map((opt) => {
-              const Icon = opt.icon;
-              const active = selectedPaths.includes(opt.id);
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={active}
-                  className={`wizard-tile${active ? " is-selected" : ""}`}
-                  onClick={() => togglePath(opt.id)}
-                >
-                  <div className="wizard-tile-top">
-                    <Icon size={17} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="wizard-tile-check" aria-hidden="true">
-                      {active && <Check size={12} strokeWidth={2.5} />}
-                    </span>
-                  </div>
-                  <strong>{opt.label}</strong>
-                  <span>{opt.hint}</span>
-                </button>
-              );
-            })}
+            {STEP_ONE_OPTIONS.map((opt) => (
+              <EnquiryOption
+                key={opt.id}
+                label={opt.label}
+                hint={opt.hint}
+                icon={opt.icon}
+                selected={selectedPaths.includes(opt.id)}
+                onToggle={() => togglePath(opt.id)}
+              />
+            ))}
           </div>
         </div>
       )}
@@ -737,31 +733,37 @@ export default function ConsultationWizard() {
       <div className="wizard-nav-footer">
         <div className="wizard-nav-left">
           {step > 1 ? (
-            <button type="button" className="card-btn-secondary" onClick={goBack} style={{ padding: "0 16px" }}>
-              <ArrowLeft size={14} aria-hidden="true" /> Back
-            </button>
+            <SecondaryButton onClick={goBack}>
+              <IconText icon={ArrowLeft} iconSize={14}>
+                Back
+              </IconText>
+            </SecondaryButton>
           ) : (
-            <a className="card-btn-secondary" href={waHref} target="_blank" rel="noreferrer" style={{ padding: "0 14px" }}>
-              <MessageCircle size={14} aria-hidden="true" /> Quick WhatsApp
-            </a>
+            <SecondaryButton href={waHref} target="_blank" rel="noreferrer">
+              <IconText icon={MessageCircle} iconSize={14}>
+                Quick WhatsApp
+              </IconText>
+            </SecondaryButton>
           )}
         </div>
 
         <div className="wizard-nav-right">
           {step < 3 ? (
-            <button type="button" className="button button-forest" onClick={goNext}>
-              Continue <ArrowRight size={15} aria-hidden="true" />
-            </button>
+            <PrimaryButton onClick={goNext}>
+              <IconText>Continue</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
+            </PrimaryButton>
           ) : (
-            <button
-              type="button"
-              className="button button-dark"
+            <PrimaryButton
+              tone="dark"
               disabled={submitStatus === "submitting"}
               onClick={() => formRef.current?.requestSubmit()}
             >
-              {submitStatus === "submitting" ? "Sending..." : "Send My Enquiry"}
+              <IconText>
+                {submitStatus === "submitting" ? "Sending..." : "Send My Enquiry"}
+              </IconText>
               <ArrowRight size={15} aria-hidden="true" />
-            </button>
+            </PrimaryButton>
           )}
         </div>
       </div>

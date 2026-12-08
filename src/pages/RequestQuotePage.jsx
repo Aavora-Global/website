@@ -1,79 +1,105 @@
 import { useSearchParams } from "react-router-dom";
-import { Layers3, MessageCircle, Package, Sparkles } from "lucide-react";
+import { Globe2, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import SeoHead from "../components/SeoHead";
-import TradeEnquiryForm from "../components/TradeEnquiryForm";
+import ConsultationWizard from "../components/ConsultationWizard";
 import { WHATSAPP_BASE_URL, WHATSAPP_NUMBER_DISPLAY } from "../components/EnquiryForm";
+import { IconText, PrimaryButton } from "../components/ui";
+
+function parseInitialPaths(rawPaths, kindParam, interestParam) {
+  if (rawPaths) {
+    const parsed = rawPaths.split(",").map((s) => s.trim()).filter(Boolean);
+    if (parsed.length > 0) return parsed;
+  }
+  const combined = `${kindParam} ${interestParam}`.toLowerCase();
+  if (combined.includes("custom")) return ["custom"];
+  if (combined.includes("project") || combined.includes("hospitality")) return ["project", "hospitality"];
+  if (combined.includes("collection") || combined.includes("batch")) return ["collection"];
+  return ["statement"];
+}
 
 export default function RequestQuotePage() {
   const [params] = useSearchParams();
   const productParam = params.get("product") || "";
-  const interestParam = params.get("interest") || "Bone inlay";
-  const quantityParam = params.get("quantity") || "One piece";
+  const interestParam = params.get("interest") || "";
   const kindParam = params.get("kind") || "";
+  const pathsParam = params.get("paths") || "";
+  const defaultPaths = parseInitialPaths(pathsParam, kindParam, interestParam);
 
   return (
     <>
       <SeoHead
-        title="Request a Quote — Single Piece, Small Batch & Project Sourcing | Aavora Global"
-        description="Submit an international furniture sourcing enquiry to Aavora Global for single-piece statement furniture, 2–20 unit small-batch selections, or full villa and hotel projects."
+        title="Tell Us What You Have in Mind — Request a Sourcing Enquiry | Aavora Global"
+        description="From one distinctive piece to a complete furnishing requirement, start a private 3-step furniture sourcing consultation with Aavora Global."
         path="/request-a-quote"
       />
 
       <section className="page-hero-band">
         <div className="page-hero-inner">
-          <p className="eyebrow hero-eyebrow">AAVORA GLOBAL · INTERNATIONAL TRADE QUOTATION DESK</p>
-          <h1>Request a Sourcing Quotation</h1>
+          <p className="eyebrow">PRIVATE SOURCING CONSULTATION</p>
+          <h1>Tell Us What You Have in Mind.</h1>
           <p>
-            Whether you need a quotation for one handcrafted bone-inlay console, a 2–5 piece
-            studio selection, or a multi-room project schedule, share your specifications below.
+            From one distinctive piece to a complete furnishing requirement, let&apos;s
+            explore the possibilities.
           </p>
-        </div>
-      </section>
-
-      <section className="section-pad-compact" style={{ background: "var(--surface)", borderBottom: "1px solid rgba(36, 35, 31, 0.08)" }}>
-        <div className="saudi-compliance-grid">
-          <article className="editorial-info-card">
-            <Sparkles size={18} style={{ color: "var(--forest)", marginBottom: "10px" }} aria-hidden="true" />
-            <h3>Model A — Single Piece</h3>
-            <p>Request pricing, shipping estimate, or custom finish for one individual focal table, mirror, or cabinet.</p>
-          </article>
-          <article className="editorial-info-card">
-            <Package size={18} style={{ color: "var(--forest)", marginBottom: "10px" }} aria-hidden="true" />
-            <h3>Model B — Small Batch (2–20)</h3>
-            <p>Source curated studio runs, hospitality suite pairs, or mixed showroom selections without container minimums.</p>
-          </article>
-          <article className="editorial-info-card">
-            <Layers3 size={18} style={{ color: "var(--forest)", marginBottom: "10px" }} aria-hidden="true" />
-            <h3>Model C — Project &amp; Wholesale</h3>
-            <p>Upload room schedules or BOQs for villas, hotels, restaurants, and retail assortments.</p>
-          </article>
         </div>
       </section>
 
       <section className="contact-section section-pad">
         <div className="contact-intro">
-          <p className="eyebrow">STRUCTURED QUOTATION FORM</p>
-          <h2>Share Product &amp; Delivery Details</h2>
+          <p className="eyebrow">HOW THIS WORKS</p>
+          <h2>A Quiet, Design-Led Enquiry Process</h2>
           <p>
-            Our Jodhpur sourcing desk reviews product availability, finish options, crating
-            requirements, and destination shipping before confirming pricing.
+            Share your requirement in three brief steps. Whether you need a single bone-inlay
+            accent or a full hotel schedule, our Jodhpur sourcing desk confirms workshop
+            feasibility and next steps directly.
           </p>
-          <div className="contact-wa-cta" style={{ marginTop: "22px" }}>
-            <a className="button button-forest" href={WHATSAPP_BASE_URL} target="_blank" rel="noreferrer">
-              <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp {WHATSAPP_NUMBER_DISPLAY}
-            </a>
+
+          <div className="contact-details-stack" style={{ marginTop: "24px" }}>
+            <div className="contact-detail-row">
+              <MapPin size={16} className="contact-detail-icon" aria-hidden="true" />
+              <div>
+                <strong>Sourcing Desk</strong>
+                <span>Jodhpur, Rajasthan – India</span>
+              </div>
+            </div>
+            <div className="contact-detail-row">
+              <Globe2 size={16} className="contact-detail-icon" aria-hidden="true" />
+              <div>
+                <strong>Website</strong>
+                <a className="contact-link" href="https://aavoraglobal.in">
+                  https://aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="contact-wa-cta">
+            <PrimaryButton
+              href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+                productParam
+                  ? `Hello Aavora Global, I'd like to discuss sourcing: ${productParam}.`
+                  : "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement.",
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <IconText icon={MessageCircle} iconSize={15}>
+                WhatsApp {WHATSAPP_NUMBER_DISPLAY}
+              </IconText>
+            </PrimaryButton>
           </div>
         </div>
 
         <div className="contact-form-wrap">
-          <TradeEnquiryForm
-            defaultInterest={interestParam}
-            defaultQuantity={quantityParam}
-            defaultProductRef={productParam}
-            defaultRequestKind={kindParam}
-            submitLabel="Submit Sourcing Quotation Request"
-            formContext="Request a Quote Page"
+          {productParam ? (
+            <p className="eyebrow" style={{ marginBottom: "14px" }}>
+              Selected Piece: {productParam}
+            </p>
+          ) : null}
+          <ConsultationWizard
+            defaultPaths={defaultPaths}
+            defaultProduct={productParam}
+            formContext="Request a Quote"
           />
         </div>
       </section>

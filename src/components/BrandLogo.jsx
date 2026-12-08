@@ -4,9 +4,21 @@ export const OFFICIAL_LOGO_SRC = "/images/aavora-logo.png";
 export const OFFICIAL_MARK_SRC = "/images/aavora-mark.png";
 
 export function BrandLockup({ footer = false, staticBlock = false, wordmarkOnly = false }) {
-  if (wordmarkOnly) {
+  if (wordmarkOnly || footer) {
+    if (staticBlock) {
+      return (
+        <div className="brand brand-wordmark brand-static">
+          <span className="brand-name">AAVORA</span>
+          <span className="brand-sub">GLOBAL</span>
+        </div>
+      );
+    }
     return (
-      <Link className="brand brand-wordmark" to="/" aria-label="Aavora Global home">
+      <Link
+        className={footer ? "brand brand-wordmark brand-footer" : "brand brand-wordmark"}
+        to="/"
+        aria-label="Aavora Global home"
+      >
         <span className="brand-name">AAVORA</span>
         <span className="brand-sub">GLOBAL</span>
       </Link>

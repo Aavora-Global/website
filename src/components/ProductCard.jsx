@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { IconText } from "./ui";
 
-export default function ProductCard({ product, onEnquire }) {
+export default function ProductCard({ product, onEnquire, priority = false }) {
   const primaryImg = product.images?.[0] || "/images/products/vesper-sofa/01.webp";
 
   return (
@@ -14,8 +15,8 @@ export default function ProductCard({ product, onEnquire }) {
         <img
           src={primaryImg}
           alt={`${product.name} — ${product.category}`}
-          loading="lazy"
-          decoding="async"
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
         />
         <span className="product-card-badge">{product.category}</span>
       </Link>
@@ -42,14 +43,20 @@ export default function ProductCard({ product, onEnquire }) {
 
         <div className="product-card-actions">
           <Link to={`/catalogue/${product.slug}`} className="card-btn-secondary">
-            View Details <ArrowRight size={14} aria-hidden="true" />
+            <IconText>
+              View Details
+            </IconText>
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
           <button
             type="button"
             className="card-btn-primary"
             onClick={() => onEnquire(product)}
           >
-            Request Enquiry <ArrowUpRight size={14} aria-hidden="true" />
+            <IconText>
+              Request Enquiry
+            </IconText>
+            <ArrowUpRight size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

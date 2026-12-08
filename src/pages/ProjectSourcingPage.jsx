@@ -1,6 +1,6 @@
 import { ArrowRight, Building2, Download, FileSpreadsheet, MessageCircle, PackageCheck } from "lucide-react";
 import SeoHead from "../components/SeoHead";
-import TradeEnquiryForm from "../components/TradeEnquiryForm";
+import ConsultationWizard from "../components/ConsultationWizard";
 import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
 
 export default function ProjectSourcingPage() {
@@ -14,7 +14,7 @@ export default function ProjectSourcingPage() {
 
       <section className="page-hero-band">
         <div className="page-hero-inner">
-          <p className="eyebrow hero-eyebrow">HOTELS · VILLAS · RESTAURANTS · COMMERCIAL INTERIORS</p>
+          <p className="eyebrow">HOTELS · VILLAS · RESTAURANTS · COMMERCIAL INTERIORS</p>
           <h1>Structured Project &amp; BOQ Sourcing from India</h1>
           <p>
             Coordinating multi-category furniture assortments across dining rooms, suites,
@@ -81,11 +81,8 @@ export default function ProjectSourcingPage() {
           </p>
         </div>
         <div className="contact-form-wrap">
-          <TradeEnquiryForm
-            defaultBuyerType="Hospitality procurement"
-            defaultInterest="Project sourcing"
-            defaultQuantity="Project / BOQ"
-            submitLabel="Submit Project Sourcing Brief"
+          <ConsultationWizard
+            defaultPaths={["project", "hospitality"]}
             formContext="Project Sourcing / BOQ"
           />
         </div>

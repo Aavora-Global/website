@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import SeoHead from "../components/SeoHead";
-import SaudiEnquiryForm from "../components/SaudiEnquiryForm";
+import ConsultationWizard from "../components/ConsultationWizard";
 import SaudiTableModal from "../components/SaudiTableModal";
 import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
 import saudiTablesData from "../data/saudiTables.json";
@@ -451,7 +451,21 @@ export default function SaudiTablesPage() {
         </div>
 
         <div className="contact-form-wrap">
-          <SaudiEnquiryForm preselectedProduct={enquiryProduct} />
+          {enquiryProduct ? (
+            <p className="eyebrow" style={{ marginBottom: "14px" }}>
+              Selected Design: {enquiryProduct.name} ({enquiryProduct.aavoraRef || enquiryProduct.id.toUpperCase()})
+            </p>
+          ) : null}
+          <ConsultationWizard
+            key={enquiryProduct ? enquiryProduct.id : "saudi-tables-default"}
+            defaultPaths={["project", "collection"]}
+            defaultProduct={
+              enquiryProduct
+                ? `${enquiryProduct.name} (${enquiryProduct.aavoraRef || enquiryProduct.id.toUpperCase()})`
+                : ""
+            }
+            formContext="Saudi Arabia Table Collection"
+          />
         </div>
       </section>
 
