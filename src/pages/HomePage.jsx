@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Building2,
   Compass,
+  Download,
   Globe2,
   Layers3,
   MessageCircle,
@@ -256,6 +257,65 @@ export default function HomePage() {
               </div>
             </article>
           ))}
+        </div>
+      </motion.section>
+
+      {/* B2. Saudi Table Collection Promotional Section */}
+      <motion.section {...fadeUp} className="saudi-promo-section section-pad" aria-labelledby="saudi-promo-heading">
+        <div className="saudi-promo-grid">
+          <div className="saudi-promo-copy">
+            <p className="eyebrow">SAUDI TABLE COLLECTION</p>
+            <p className="arabic-eyebrow" lang="ar" dir="rtl">
+              مجموعة الطاولات المختارة للمملكة العربية السعودية
+            </p>
+            <h2 id="saudi-promo-heading">Tables Crafted to Shape the Space</h2>
+            <p className="about-body">
+              Explore a curated selection of dining, coffee, console and occasional tables
+              sourced through India&apos;s furniture network for residential, hospitality and
+              commercial interiors in Saudi Arabia.
+            </p>
+            <div className="inline-actions">
+              <Link className="button button-forest" to="/saudi-tables">
+                Explore Collection <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <a
+                className="button button-dark"
+                href="/catalogues/aavora-saudi-table-collection.pdf"
+                download="Aavora-Global-Saudi-Table-Collection.pdf"
+              >
+                Download Catalogue <Download size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="saudi-promo-mosaic">
+            <Link to="/saudi-tables" className="saudi-mosaic-main" aria-label="Explore Saudi Dining Tables">
+              <img
+                src="/images/saudi-tables/tisbury-8-seater-dining-table/01.webp"
+                alt="Tisbury 8 Seater solid wood dining table"
+                loading="lazy"
+              />
+              <span>Dining Tables</span>
+            </Link>
+            <div className="saudi-mosaic-stack">
+              <Link to="/saudi-tables" className="saudi-mosaic-tile" aria-label="Explore Saudi Coffee Tables">
+                <img
+                  src="/images/saudi-tables/cleo-noor-inlay-coffee-table/01.webp"
+                  alt="Cleo Noor geometric inlay coffee table"
+                  loading="lazy"
+                />
+                <span>Coffee &amp; Majlis Tables</span>
+              </Link>
+              <Link to="/saudi-tables" className="saudi-mosaic-tile" aria-label="Explore Saudi Console Tables">
+                <img
+                  src="/images/saudi-tables/aztec-noir-geometric-inlay-console-table/01.webp"
+                  alt="Aztec Noir inlay entryway console table"
+                  loading="lazy"
+                />
+                <span>Console &amp; Accent Tables</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </motion.section>
 

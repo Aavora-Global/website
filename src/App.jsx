@@ -8,6 +8,7 @@ import ContactPage from "./pages/ContactPage";
 import HomePage from "./pages/HomePage";
 import IndustriesPage from "./pages/IndustriesPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import SaudiTablesPage from "./pages/SaudiTablesPage";
 import SourcingSolutionsPage from "./pages/SourcingSolutionsPage";
 
 function NotFoundPage() {
@@ -44,6 +45,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/collections" element={<CollectionsPage />} />
+        <Route path="/saudi-tables" element={<SaudiTablesPage />} />
         <Route path="/catalogue" element={<CataloguePage />} />
         <Route path="/catalogue/:slug" element={<ProductDetailPage />} />
         <Route path="/sourcing-solutions" element={<SourcingSolutionsPage />} />

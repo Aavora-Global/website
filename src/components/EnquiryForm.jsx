@@ -46,7 +46,7 @@ export const WHATSAPP_NUMBER_DISPLAY = "+91 7300792827";
 export const WHATSAPP_NUMBER_TELEPHONE = "+91-7300792827";
 export const WHATSAPP_BASE_URL = "https://wa.me/917300792827";
 
-const enquiryEndpoint = import.meta.env.VITE_ENQUIRY_API_URL?.trim();
+export const enquiryEndpoint = import.meta.env.VITE_ENQUIRY_API_URL?.trim();
 const maxReferenceFileBytes = 5 * 1024 * 1024;
 const allowedReferenceFileTypes = new Set([
   "image/jpeg",
@@ -56,7 +56,7 @@ const allowedReferenceFileTypes = new Set([
   "application/pdf",
 ]);
 
-const isAppsScriptEndpoint = (() => {
+export const isAppsScriptEndpoint = (() => {
   if (!enquiryEndpoint) return false;
   try {
     const url = new URL(enquiryEndpoint);
@@ -70,7 +70,7 @@ const isAppsScriptEndpoint = (() => {
   }
 })();
 
-function isAppsScriptResponseOrigin(origin) {
+export function isAppsScriptResponseOrigin(origin) {
   try {
     const url = new URL(origin);
     return (
@@ -104,7 +104,7 @@ function readFileAsBase64(file) {
   });
 }
 
-function createRequestId() {
+export function createRequestId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
   if (!globalThis.crypto?.getRandomValues) {
     throw new Error("Secure request IDs are unavailable in this browser.");

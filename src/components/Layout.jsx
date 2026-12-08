@@ -7,7 +7,11 @@ import { WHATSAPP_BASE_URL, WHATSAPP_NUMBER_DISPLAY } from "./EnquiryForm";
 
 const NAV_ITEMS = [
   { label: "Home", to: "/" },
-  { label: "Collections", to: "/collections" },
+  {
+    label: "Collections",
+    to: "/collections",
+    children: [{ label: "Saudi Table Collection", to: "/saudi-tables" }],
+  },
   { label: "Product Catalogue", to: "/catalogue" },
   { label: "Sourcing Solutions", to: "/sourcing-solutions" },
   { label: "Industries", to: "/industries" },
@@ -95,16 +99,44 @@ export default function Layout({ children }) {
           aria-label="Main navigation"
         >
           <div className="nav-links-group">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === "/"}
-                className={({ isActive }) => (isActive ? "nav-link is-active" : "nav-link")}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              item.children ? (
+                <div key={item.to} className="nav-dropdown">
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `nav-link${isActive || pathname === "/saudi-tables" ? " is-active" : ""}`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                  <div className="nav-submenu" role="menu" aria-label="Collections submenu">
+                    <Link to="/collections" role="menuitem" className="nav-submenu-link">
+                      All Collections
+                    </Link>
+                    {item.children.map((sub) => (
+                      <Link
+                        key={sub.to}
+                        to={sub.to}
+                        role="menuitem"
+                        className={`nav-submenu-link${pathname === sub.to ? " is-active" : ""}`}
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === "/"}
+                  className={({ isActive }) => (isActive ? "nav-link is-active" : "nav-link")}
+                >
+                  {item.label}
+                </NavLink>
+              ),
+            )}
           </div>
           <div className="nav-cta-group">
             <Link className="nav-cta-outline" to="/catalogue">
@@ -134,6 +166,7 @@ export default function Layout({ children }) {
             <h2>Explore</h2>
             <Link to="/">Home</Link>
             <Link to="/collections">Collections</Link>
+            <Link to="/saudi-tables">Saudi Table Collection</Link>
             <Link to="/catalogue">Product Catalogue</Link>
             <Link to="/sourcing-solutions">Sourcing Solutions</Link>
             <Link to="/industries">Industries</Link>
