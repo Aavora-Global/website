@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { X } from "lucide-react";
-import EnquiryForm from "./EnquiryForm";
+import { MessageCircle, X } from "lucide-react";
+import EnquiryForm, { WHATSAPP_BASE_URL } from "./EnquiryForm";
 import { getAppsScriptCategory } from "../data/catalogue";
 
 export default function QuoteModal({ product, onClose }) {
@@ -20,6 +20,11 @@ export default function QuoteModal({ product, onClose }) {
   if (!product) return null;
 
   const productUrl = `https://aavoraglobal.in/catalogue/${product.slug}`;
+  const productWaHref = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+    `Hello Aavora Global, I'd like to enquire about ${product.name} (${
+      product.aavoraRef || product.category
+    }). URL: ${productUrl}`
+  )}`;
 
   return (
     <div
@@ -47,10 +52,31 @@ export default function QuoteModal({ product, onClose }) {
         <h2 id="quote-modal-title" className="modal-title">
           {product.name}
         </h2>
-        <p className="modal-sub">
-          {product.category}
-          {product.sourceBrand ? ` · Curated from ${product.sourceBrand}` : ""}
-        </p>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "10px",
+            marginBottom: "14px",
+          }}
+        >
+          <p className="modal-sub" style={{ margin: 0 }}>
+            {product.category}
+            {product.aavoraRef ? ` · Ref: ${product.aavoraRef}` : ""}
+          </p>
+          <a
+            className="button button-forest"
+            style={{ minHeight: "36px", padding: "0 14px", fontSize: "0.72rem" }}
+            href={productWaHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MessageCircle size={14} aria-hidden="true" />
+            WhatsApp on this Piece
+          </a>
+        </div>
 
         <EnquiryForm
           compact

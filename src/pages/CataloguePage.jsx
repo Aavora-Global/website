@@ -44,7 +44,7 @@ export default function CataloguePage() {
         return false;
       }
       if (q) {
-        const hay = `${item.name} ${item.category} ${item.subcategory || ""} ${item.material || ""} ${item.finish || ""} ${item.description} ${item.sourceBrand || ""}`.toLowerCase();
+        const hay = `${item.name} ${item.category} ${item.subcategory || ""} ${item.material || ""} ${item.finish || ""} ${item.description} ${item.aavoraRef || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;

@@ -26,7 +26,7 @@ import {
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
 import { STRATEGIC_COLLECTIONS } from "../data/strategicCollections";
 
-const HOME_COLLECTIONS = CATALOGUE_CATEGORIES.slice(0, 7);
+const HOME_COLLECTIONS = CATALOGUE_CATEGORIES;
 
 const SOURCING_APPROACH = [
   {
@@ -131,9 +131,13 @@ const fadeUp = {
   transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
 };
 
+const HERO_WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+  "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement."
+)}`;
+
 export default function HomePage() {
   const [quoteProduct, setQuoteProduct] = useState(null);
-  const featuredProducts = activeProducts.filter((p) => p.featured).slice(0, 6);
+  const featuredProducts = activeProducts.filter((p) => p.featured).slice(0, 8);
 
   return (
     <>
@@ -166,9 +170,18 @@ export default function HomePage() {
             <Link className="button button-light" to="/collections">
               Explore Collections <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link className="button button-outline" to="/designers">
-              Work With Aavora <ArrowUpRight size={16} aria-hidden="true" />
+            <Link className="button button-outline" to="/contact">
+              Discuss Your Requirements <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
+            <a
+              className="button button-outline"
+              href={HERO_WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              WhatsApp
+            </a>
           </div>
         </div>
         <a className="hero-scroll" href="#introduction" aria-label="Scroll to introduction">
@@ -182,18 +195,18 @@ export default function HomePage() {
         <BrandShowcasePanel />
         <div className="about-copy">
           <p className="eyebrow">A thoughtful point of connection</p>
-          <h2>Connecting global buyers with Indian furniture suppliers.</h2>
+          <h2>Connecting global buyers with Indian furniture partners.</h2>
           <div className="about-body">
             <p>
               Based in Jodhpur, Rajasthan, Aavora Global operates as an international
-              furniture sourcing and trade intermediary focused on project-based sourcing
+              furniture sourcing and trade partner focused on project-based sourcing
               solutions and curated furniture collections.
             </p>
             <p>
               Whether you are sourcing for retail assortments, residential developments,
               commercial interiors, or hospitality spaces, we coordinate buyer requirements
-              with suitable Indian furniture suppliers across solid wood, bone inlay,
-              mother-of-pearl, rattan, and upholstered silhouettes.
+              with relevant Indian manufacturing and artisanal sourcing partners across solid wood,
+              bone inlay, mother-of-pearl, rattan, and upholstered silhouettes.
             </p>
           </div>
           <div className="inline-actions">
@@ -381,16 +394,14 @@ export default function HomePage() {
           </div>
         </div>
         <div className="custom-content">
-          <p className="eyebrow">Structured B2B Coordination</p>
-          <h2>
-            Project-based
-            <br />
-            sourcing solutions.
-          </h2>
+          <p className="eyebrow">Our Sourcing Approach</p>
+          <h2>Connecting Global Buyers with Indian Furniture.</h2>
           <p className="custom-copy">
-            Every international sourcing requirement begins with clear specification
-            alignment. We focus on transparent communication from initial product
-            discovery through supplier coordination.
+            Aavora Global operates as an international furniture sourcing and trade partner
+            based in Jodhpur, Rajasthan. We coordinate buyer requirements with relevant
+            Indian furniture and artisanal sourcing partners across residential, hospitality,
+            and commercial interiors—spanning bone inlay, mother-of-pearl, solid wood,
+            statement handicrafts, and bespoke specifications.
           </p>
 
           <div className="process-list">
@@ -404,9 +415,14 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <Link className="text-link" to="/sourcing-solutions">
-            Explore Sourcing Solutions <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+          <div className="inline-actions" style={{ marginTop: "24px" }}>
+            <Link className="button button-forest" to="/sourcing-solutions">
+              Explore Sourcing Solutions <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link className="button button-dark" to="/contact">
+              Discuss Your Requirements <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </motion.section>
 
@@ -496,23 +512,24 @@ export default function HomePage() {
           <h2>Let&apos;s Find the Right Furniture for Your Market.</h2>
           <p>
             Share your project brief, selected catalogue items, or custom specifications.
-            Our team in Jodhpur will coordinate with relevant suppliers and respond with next steps.
+            Our team in Jodhpur coordinates with relevant sourcing partners and guides you
+            through the next steps.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
-            <Link className="button button-light" to="/catalogue">
-              Explore Catalogue <ArrowRight size={16} aria-hidden="true" />
+            <Link className="button button-light" to="/collections">
+              Explore Collections <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link className="button button-outline" to="/contact">
               Discuss Your Requirements <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
             <a
               className="button button-outline"
-              href={WHATSAPP_BASE_URL}
+              href={HERO_WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
             >
               <MessageCircle size={15} aria-hidden="true" />
-              WhatsApp {WHATSAPP_NUMBER_DISPLAY}
+              WhatsApp
             </a>
           </div>
         </div>

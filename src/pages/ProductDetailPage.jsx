@@ -60,7 +60,7 @@ export default function ProductDetailPage() {
     material: product.material || undefined,
     brand: {
       "@type": "Brand",
-      name: product.sourceBrand || "Aavora Global",
+      name: "Aavora Global",
     },
     url: productUrl,
   };
@@ -153,23 +153,22 @@ export default function ProductDetailPage() {
                   </div>
                 )}
                 <div>
-                  <dt>Availability Status</dt>
+                  <dt>Availability</dt>
                   <dd>
-                    {/(bone|mother of pearl|mop)/i.test(product.material || "")
-                      ? "Made to order"
-                      : "Availability to be confirmed"}
+                    {product.availabilityStatus ||
+                      "Availability and specifications can be confirmed for your requirement."}
                   </dd>
                 </div>
                 <div>
-                  <dt>Reference ID</dt>
-                  <dd>{product.id.toUpperCase()}</dd>
+                  <dt>Reference</dt>
+                  <dd>{product.aavoraRef || product.id.toUpperCase()}</dd>
                 </div>
               </dl>
             </div>
 
             <p className="pdp-commercial-note">
-              Pricing, order quantities, and commercial terms are discussed individually
-              according to specifications and project requirements.
+              Availability and specifications can be confirmed for your requirement. Pricing,
+              order quantities, and finish details are prepared individually per project brief.
             </p>
 
             <div className="pdp-actions">

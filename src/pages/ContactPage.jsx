@@ -1,7 +1,7 @@
 import { ArrowUpRight, Globe2, MapPin, MessageCircle } from "lucide-react";
 import SeoHead from "../components/SeoHead";
 import { BrandLockup } from "../components/BrandLogo";
-import TradeEnquiryForm from "../components/TradeEnquiryForm";
+import ConsultationWizard from "../components/ConsultationWizard";
 import {
   WHATSAPP_BASE_URL,
   WHATSAPP_NUMBER_DISPLAY,
@@ -11,19 +11,18 @@ export default function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Aavora Global"
-        description="Contact Aavora Global in Jodhpur, Rajasthan, India for international furniture sourcing enquiries via web form, official email, or WhatsApp."
+        title="Let's Find the Right Piece — Contact Aavora Global"
+        description="Start a three-step consultation enquiry with Aavora Global in Jodhpur, Rajasthan for bespoke furniture, statement pieces, small batches, or hospitality projects."
         path="/contact"
       />
 
       <section className="page-hero-band">
         <div className="page-hero-inner">
-          <p className="eyebrow hero-eyebrow">International Trade Enquiries</p>
-          <h1>Discuss Your Sourcing Requirements</h1>
+          <p className="eyebrow hero-eyebrow">PRIVATE SOURCING CONSULTATION</p>
+          <h1>Let&apos;s Find the Right Piece.</h1>
           <p>
-            Share your target furniture categories, selected catalogue pieces,
-            dimensions, or project quantities. Our team in Jodhpur will review your
-            brief and coordinate next steps.
+            Tell us what you have in mind. Whether it is one distinctive piece or a
+            complete project, we&apos;ll help you explore the possibilities.
           </p>
         </div>
       </section>
@@ -66,7 +65,9 @@ export default function ContactPage() {
                 <strong>WhatsApp</strong>
                 <a
                   className="contact-link"
-                  href={WHATSAPP_BASE_URL}
+                  href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+                    "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement.",
+                  )}`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -80,7 +81,7 @@ export default function ContactPage() {
             <a
               className="button button-forest"
               href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
-                "Hello Aavora Global, I would like to discuss a furniture sourcing enquiry.",
+                "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement.",
               )}`}
               target="_blank"
               rel="noreferrer"
@@ -92,8 +93,7 @@ export default function ContactPage() {
         </div>
 
         <div className="contact-form-wrap">
-          <h3 className="form-section-title">Submit an Enquiry</h3>
-          <TradeEnquiryForm submitLabel="Send Sourcing Enquiry" formContext="Contact Page" />
+          <ConsultationWizard />
         </div>
       </section>
     </>

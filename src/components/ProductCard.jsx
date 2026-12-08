@@ -23,8 +23,8 @@ export default function ProductCard({ product, onEnquire }) {
       <div className="product-card-body">
         <div className="product-card-meta">
           <span>{product.subcategory || product.category}</span>
-          {product.sourceBrand && (
-            <span className="product-source-tag">Source: {product.sourceBrand}</span>
+          {product.aavoraRef && (
+            <span className="product-ref-tag">{product.aavoraRef}</span>
           )}
         </div>
 

@@ -124,8 +124,9 @@ export default function SaudiTableModal({ product, onClose, onRequestQuotation }
             </div>
 
             <p className="pdp-commercial-note" style={{ marginBottom: "18px" }}>
-              Pricing, MOQ, finish samples, and packaging options are confirmed per buyer
-              enquiry and manufacturing feasibility. Reference ID: {product.id.toUpperCase()}.
+              Availability and specifications can be confirmed for your requirement.
+              Pricing, MOQ, finish samples, and packaging options are shared per enquiry.
+              Reference ID: {product.aavoraRef || product.id.toUpperCase()}.
             </p>
 
             <div className="pdp-actions">

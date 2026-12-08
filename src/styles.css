@@ -529,13 +529,13 @@ p {
 
 .collection-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 22px;
-  row-gap: 43px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 38px;
 }
 
-.collection-card:nth-child(3n + 2) {
-  margin-top: 32px;
+.collection-card {
+  margin-top: 0;
 }
 
 .collection-image-wrap {
@@ -1193,6 +1193,11 @@ p {
 }
 
 @media (max-width: 1120px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
   .site-header {
     padding: 0 20px;
   }
@@ -1373,15 +1378,12 @@ p {
 
   .collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 13px;
+    gap: 26px 14px;
   }
 
-  .collection-card:nth-child(3n + 2) {
-    margin-top: 0;
-  }
-
+  .collection-card,
   .collection-card:nth-child(even) {
-    margin-top: 22px;
+    margin-top: 0;
   }
 
   .collection-image-wrap {
@@ -1484,9 +1486,9 @@ p {
   .form-field input,
   .form-field select,
   .form-field textarea {
-    padding-right: 9px;
-    padding-left: 9px;
-    font-size: 9px;
+    padding-right: 11px;
+    padding-left: 11px;
+    font-size: 13px;
   }
 
   .site-footer {
@@ -1518,24 +1520,23 @@ p {
   }
 }
 
-@media (max-width: 420px) {
-  .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .hero-actions .button {
-    min-width: 205px;
-    justify-content: space-between;
-  }
-
+@media (max-width: 540px) {
   .collection-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
+}
 
-  .collection-card:nth-child(even) {
-    margin-top: 0;
+@media (max-width: 420px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    max-width: 310px;
+    justify-content: center;
   }
 
   .collection-image-wrap {
@@ -2162,9 +2163,12 @@ p {
   text-transform: uppercase;
 }
 
+.product-ref-tag,
 .product-source-tag {
   color: var(--olive);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
 }
 
 .product-card-title {
@@ -2562,11 +2566,13 @@ p {
    Responsive Extensions
    ========================================================================== */
 
-@media (max-width: 1200px) {
+@media (max-width: 960px) {
   .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+@media (max-width: 1200px) {
   .capability-grid-5 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -3171,5 +3177,263 @@ p {
 @media (max-width: 580px) {
   .strategic-grid-4 {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   3-Step Consultation Wizard & Floating WhatsApp
+   ========================================================================== */
+
+.wizard-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.wizard-progress-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wizard-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.wizard-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(35, 56, 45, 0.08);
+  border: 1px solid rgba(35, 56, 45, 0.18);
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.wizard-step-label {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.wizard-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(36, 35, 31, 0.1);
+  overflow: hidden;
+}
+
+.wizard-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--forest), var(--bronze));
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wizard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wizard-hint {
+  margin: 0;
+  color: rgba(36, 35, 31, 0.72);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.wizard-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wizard-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px 16px 15px;
+  text-align: left;
+  background: var(--ivory);
+  border: 1px solid rgba(36, 35, 31, 0.15);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.wizard-tile:hover {
+  border-color: rgba(35, 56, 45, 0.45);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.wizard-tile.is-selected {
+  border-color: var(--forest);
+  background: rgba(35, 56, 45, 0.055);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+
+.wizard-tile-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--forest);
+  margin-bottom: 2px;
+}
+
+.wizard-tile-check {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 35, 31, 0.25);
+  background: #fff;
+  color: #fff;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.wizard-tile.is-selected .wizard-tile-check {
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+.wizard-tile strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.wizard-tile > span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(36, 35, 31, 0.68);
+}
+
+.wizard-fields-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wizard-context-block {
+  padding: 16px 18px;
+  background: rgba(247, 245, 240, 0.72);
+  border: 1px solid rgba(36, 35, 31, 0.11);
+}
+
+.wizard-context-block h4 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.wizard-sub-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(36, 35, 31, 0.68);
+}
+
+.wizard-nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(36, 35, 31, 0.12);
+}
+
+.wizard-nav-left,
+.wizard-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wizard-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 26px 24px;
+  background: rgba(35, 56, 45, 0.045);
+  border: 1px solid rgba(35, 56, 45, 0.2);
+}
+
+.wizard-confirmation h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.wizard-confirmation p {
+  margin: 0;
+  color: rgba(36, 35, 31, 0.78);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.floating-whatsapp-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: var(--forest);
+  color: var(--ivory);
+  border: 1px solid rgba(166, 138, 100, 0.5);
+  box-shadow: 0 10px 26px rgba(24, 34, 28, 0.22);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
+.floating-whatsapp-btn:hover {
+  background: #1a2c22;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(24, 34, 28, 0.28);
+}
+
+@media (max-width: 640px) {
+  .wizard-tiles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-step-label {
+    font-size: 18px;
+  }
+
+  .floating-whatsapp-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 10px;
   }
 }

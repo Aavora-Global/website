@@ -5,8 +5,6 @@
     "name": "Rajputana Solid Wood Bar Cabinet With Brass Work & Single Door",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Statement Bar Cabinet",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "This Single Door Rajputana Bar Cabinet in Solid Wood is a compact bar cabinet solution for someone who is interested in the bar segment.",
     "material": "Sheesham Wood",
     "finish": "Honey",
@@ -17,7 +15,9 @@
       "/images/products/rajputana-solid-wood-bar-cabinet-with-brass-work-single-door/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-001",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-002",
@@ -25,8 +25,6 @@
     "name": "Stonehill Drinks Cart",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Drinks Cart",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Stonehill Drinks Cart transforms your entertaining space with artisanal craftsmanship and natural elegance. Hand-finished oak wood, shaped to mimic exotic bamboo, frames a woven cane base visible through a clear glass panel—showcasing the beauty of every material. Brass accents and...",
     "material": "Oak Wood, Brass Accents & Rattan",
     "finish": "Natural",
@@ -37,7 +35,9 @@
       "/images/products/stonehill-drinks-cart/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-002",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-003",
@@ -45,8 +45,6 @@
     "name": "Kirato Bar Chair",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Bar Stool",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Indulge in the luxurious design of the Kirato Bar Chair. Made from solid wood and adorned with natural rattan, this chair exudes elegance and sophistication. Experience the comfort and style of this premium piece, perfect for any upscale setting. Elevate your space with the Kirato Bar...",
     "material": "Solid Wood & Natural Rattan",
     "finish": "Matt Black",
@@ -57,7 +55,9 @@
       "/images/products/kirato-bar-chair/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-003",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-004",
@@ -65,8 +65,6 @@
     "name": "Marley Drinks Cabinet",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Bar Cabinet",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Marley Drinks Cabinet brings Nordic elegance to your space with clean lines and minimalist design that transforms any kitchen, dining area, or home bar. Its cool Scandinavian aesthetic adds sophisticated charm while providing practical storage for your favorite beverages and...",
     "material": "Solid Wood, Rattan & Powder Coated Iron",
     "finish": "Charcoal",
@@ -77,7 +75,9 @@
       "/images/products/marley-drinks-cabinet/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-004",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-005",
@@ -85,8 +85,6 @@
     "name": "The Arc de Royale Bar Cabinet",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Bar Cabinet",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Luxury Art Deco Geometric Arch Inlay Bar Cabinet with Curved Silhouette and Champagne Gold Accents. The Art of Entertaining. The Essence of Luxury. Elevate the experience of sophisticated entertaining with The Arc de Royale Bar Cabinet, an exquisite statement piece that brings together...",
     "material": "Bone Inlay or Mother of Pearl (MOP)",
     "finish": "",
@@ -97,7 +95,9 @@
       "/images/products/the-arc-de-royale-bar-cabinet/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-005",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-006",
@@ -105,8 +105,6 @@
     "name": "Inlay Bar Counter - Waterfall",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Bar Counter",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Introducing our stunning Bar Counter, meticulously crafted to showcase impeccable inlay work that captivates the eye and ignites conversation. This exquisite piece is more than just a bar counter—it's a statement of refined taste and impeccable style. Designed to be the focal point of any...",
     "material": "Mother of Pearl / Bone Inlay",
     "finish": "Black, Teal Blue, Sea Green, Indigo, Grey",
@@ -117,7 +115,9 @@
       "/images/products/inlay-bar-counter-waterfall/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-006",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-007",
@@ -125,8 +125,6 @@
     "name": "Elephanta Wave Bar Cabinet",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Statement Bar Cabinet",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Elephanta Wave Bar Cabinet | Handcrafted Luxury Drinks Cabinet with Wine Storage. The Elephanta Wave Bar Cabinet is designed for interiors where furniture is meant to be admired as much as it is used. Featuring a distinctive arched silhouette, the cabinet combines rich color with an...",
     "material": "Plywood construction",
     "finish": "Protective topcoat for durability",
@@ -137,7 +135,9 @@
       "/images/products/elephanta-wave-bar-cabinet/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-007",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-008",
@@ -145,8 +145,6 @@
     "name": "Monarch Geometric Inlay Bar Cabinet",
     "category": "Hospitality & Bar Furniture",
     "subcategory": "Bar Cabinet",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Elevate your space with the Monarch Geometric Inlay Bar Cabinet, a masterpiece of artisan craftsmanship and contemporary luxury. Designed with an intricate black and natural bone inlay pattern, this cabinet showcases meticulous tile work, forming a striking geometric design that exudes...",
     "material": "Bone Inlay & Resin, Black Solid Wood Frame, Brass Handles & Leg Caps",
     "finish": "Black & Natural Tones",
@@ -157,7 +155,9 @@
       "/images/products/monarch-geometric-inlay-bar-cabinet/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-008",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-009",
@@ -165,8 +165,6 @@
     "name": "Vesper Sofa",
     "category": "Living & Lounge",
     "subcategory": "Sofa",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Add warmth and contemporary elegance to your home with the Vesper Sofa, a beautifully handcrafted chenille fabric sofa designed to elevate everyday living. Upholstered in rich textured chenille fabric, this premium sofa offers a luxuriously soft feel while creating a sophisticated focal...",
     "material": "Solid Wood Frame & Plush Chenille Fabric",
     "finish": "Burnt Orange with Rustic Charcoal Feet",
@@ -177,7 +175,9 @@
       "/images/products/vesper-sofa/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-009",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-010",
@@ -185,8 +185,6 @@
     "name": "Simon Armchair",
     "category": "Living & Lounge",
     "subcategory": "Lounge Chair",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Simon Armchair is a true masterpiece that displays the artistry of traditional craftsmanship. With its exquisite design and intricate details, it is a striking piece that will add elegance and sophistication to any interior space. The armchair's backrest is adorned with a stunning...",
     "material": "Mango Wood, Fabric & Hand Woven Cane",
     "finish": "Natural",
@@ -197,7 +195,9 @@
       "/images/products/simon-armchair/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-010",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-011",
@@ -205,8 +205,6 @@
     "name": "Tawi Console Table",
     "category": "Living & Lounge",
     "subcategory": "Console Table",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Tawi Console Table combines understated elegance with practical storage, making it a versatile addition to contemporary interiors. Crafted as a Tawi Solid Wood Console Table, it brings the natural character and lasting appeal of quality wood into your home. Finished in a warm Light...",
     "material": "Solid Wood",
     "finish": "Light Walnut",
@@ -217,7 +215,9 @@
       "/images/products/tawi-console-table/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-011",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-012",
@@ -225,8 +225,6 @@
     "name": "Hamilton Armchair",
     "category": "Living & Lounge",
     "subcategory": "Accent Armchair",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Sink into comfort with the Hamilton Armchair, where exaggerated depth invites you to truly lounge. Generously proportioned with a low-slung profile, this piece cradles you in relaxation. Softly rounded arms and a curved back envelope you in a cocooning embrace, creating the perfect...",
     "material": "Solid Wood & Upholstery",
     "finish": "Upholstered",
@@ -237,7 +235,9 @@
       "/images/products/hamilton-armchair/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-012",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-013",
@@ -245,8 +245,6 @@
     "name": "Proctor Curved Sofa",
     "category": "Living & Lounge",
     "subcategory": "Curved Sofa",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Our Proctor Sofa will make any furniture and room look lustrous. One of the best fitting arms for small spaces. It gives out a contemporary look and defines the lines of a sofa with its sleek, straight, and tailored details. * Please note, due to the generous size of this sofa we advise...",
     "material": "Upholstery - Sherpa",
     "finish": "Ivory",
@@ -257,7 +255,9 @@
       "/images/products/proctor-curved-sofa/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-013",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-014",
@@ -265,8 +265,6 @@
     "name": "Curva Luxe Bouclé chair",
     "category": "Living & Lounge",
     "subcategory": "Bouclé Lounge Chair",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Luxury Curved Bouclé Lounge Chair with Wraparound Armrests and Plush Seating. A Beautiful Embrace of Contemporary Luxury. Discover the perfect harmony of sculptural elegance and inviting comfort with the Curva Luxe Bouclé Chair. Designed with generously rounded proportions and a...",
     "material": "Bouclé Upholstery",
     "finish": "",
@@ -277,7 +275,9 @@
       "/images/products/curva-luxe-boucl-chair/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-014",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-015",
@@ -285,8 +285,6 @@
     "name": "Inlay Zoey Rectangular Coffee Table - Harmony",
     "category": "Living & Lounge",
     "subcategory": "Coffee Table",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Introducing the Striped Zoey Inlay Coffee Table - the perfect blend of style and functionality! With its eye-catching stripes and unique inlay design, this coffee table is sure to make a statement in any room. Elevate your living space with the playful yet sophisticated Zoey coffee table...",
     "material": "Bone, Engineered Wood, Resin",
     "finish": "Black, Teal Blue, Sea Green, Grey, Indigo",
@@ -297,7 +295,9 @@
       "/images/products/inlay-zoey-rectangular-coffee-table-harmony/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-015",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-016",
@@ -305,8 +305,6 @@
     "name": "Aztec Noir Geometric Inlay Console Table",
     "category": "Living & Lounge",
     "subcategory": "Console Table",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Luxury Geometric Bone Inlay & Mother of Pearl Console Table with Sculptural Tapered Legs. Aztec Noir Geometric Inlay Console Table. An Artistic Expression of Geometry and Modern Elegance.",
     "material": "Bone Inlay / Mother of pearl",
     "finish": "",
@@ -317,7 +315,9 @@
       "/images/products/aztec-noir-geometric-inlay-console-table/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-016",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-017",
@@ -325,8 +325,6 @@
     "name": "Harrison Dining Table",
     "category": "Dining & Entertainment",
     "subcategory": "Dining Table",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Gather around the Harrison Dining Table, where timeless design meets everyday functionality. Handcrafted from solid oak, this circular showstopper seats up to six with effortless elegance. The signature turned pedestal—boldly sculpted with a rounded, bulbous form—pays homage to...",
     "material": "Oak Wood",
     "finish": "Tabletop: Natural Finish | Base: Walnut Brown Finish",
@@ -337,7 +335,9 @@
       "/images/products/harrison-dining-table/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-017",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-018",
@@ -345,8 +345,6 @@
     "name": "June Dining Chair with Armrest",
     "category": "Dining & Entertainment",
     "subcategory": "Dining Chair",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Indulge in luxury with the June Dining Chair. Featuring elegant armrests and a sleek design, this chair is the perfect addition to any sophisticated dining room. The June provides both comfort and style, making it a must-have for those seeking a high-end dining experience. A must-have for...",
     "material": "Solid Wood",
     "finish": "Natural",
@@ -357,7 +355,9 @@
       "/images/products/june-dining-chair-with-armrest/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-018",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-019",
@@ -365,8 +365,6 @@
     "name": "Napoli Sideboard",
     "category": "Dining & Entertainment",
     "subcategory": "Sideboard",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Napoli Sideboard marries artisanal craftsmanship with sophisticated design. Hand-painted in midnight blue with striking white wave detailing, crackled accents, and warm gold touches, this piece exudes timeless elegance. Three spacious doors conceal generous shelving for curated...",
     "material": "Mango Wood",
     "finish": "Midnight Blue",
@@ -377,7 +375,9 @@
       "/images/products/napoli-sideboard/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-019",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-020",
@@ -385,8 +385,6 @@
     "name": "Charlie Sideboard",
     "category": "Dining & Entertainment",
     "subcategory": "Buffet & Sideboard",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Charlie Sideboard marries contemporary design with artisanal craftsmanship. Softened curves and delicate bevels create visual interest while maintaining understated elegance. Hand-woven rattan detailing on the front showcases intricate patterns that balance boldness with restraint...",
     "material": "Mango Wood & Rattan",
     "finish": "Natural",
@@ -397,7 +395,9 @@
       "/images/products/charlie-sideboard/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-020",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-021",
@@ -405,8 +405,6 @@
     "name": "Bone Inlay Dining Table- Cascade",
     "category": "Dining & Entertainment",
     "subcategory": "Dining Table",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Transform your dining space with the Cascade Elegance Dining Table, a statement of luxury and artisan craftsmanship. Featuring a waterfall-inspired striped inlay pattern, this oval dining table is meticulously handcrafted by skilled artisans using hand-selected bone, resin, and...",
     "material": "Bone, Resin, Engineered Wood, Base of Merandi wood",
     "finish": "Green & White",
@@ -417,7 +415,9 @@
       "/images/products/bone-inlay-dining-table-cascade/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-021",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-022",
@@ -425,8 +425,6 @@
     "name": "Sorrento Cane Back Dining Chair",
     "category": "Dining & Entertainment",
     "subcategory": "Dining Chair",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Sorrento Cane Back Dining Chair – Timeless Elegance with Customisable Bouclé Upholstery. The Sorrento Cane Back Dining Chair is a stunning blend of classic craftsmanship and modern luxury, designed to bring warmth and sophistication to your dining space. Featuring a handwoven rattan...",
     "material": "Solid Wood Frame with Handwoven Cane Back & Bouclé Upholstered Seat",
     "finish": "",
@@ -437,7 +435,9 @@
       "/images/products/sorrento-cane-back-dining-chair/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-022",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-023",
@@ -445,8 +445,6 @@
     "name": "The Ginkgo Élysée Sideboard",
     "category": "Dining & Entertainment",
     "subcategory": "Buffet & Sideboard",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Luxury Black & Ivory Ginkgo Leaf Inlay Sideboard with Sculptural Curved Doors and Gold-Tone Hardware. Nature's Poetry. Sculptural Elegance. Timeless Luxury. An exquisite celebration of botanical artistry and contemporary sophistication, The Ginkgo Élysée Sideboard transforms functional...",
     "material": "Bone Inlay or Mother of Pearl (MOP)",
     "finish": "Ebony Black, Ivory White and Gold",
@@ -457,7 +455,9 @@
       "/images/products/the-ginkgo-lys-e-sideboard/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-023",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-024",
@@ -465,8 +465,6 @@
     "name": "Inlay Round Dining Table - Targua",
     "category": "Dining & Entertainment",
     "subcategory": "Dining Table",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Introducing our Round Inlay Dining Table – a stunning blend of craftsmanship and elegance that serves as a captivating centerpiece for your dining room. Meticulously crafted with intricate inlay work, this table is designed to make a statement, adding a touch of luxury and sophistication...",
     "material": "Bone & MOP, Engineered Wood, Resin & Brass",
     "finish": "",
@@ -477,7 +475,9 @@
       "/images/products/inlay-round-dining-table-targua/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-024",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-025",
@@ -485,8 +485,6 @@
     "name": "Opal Solid Wood Bed",
     "category": "Bedroom Furniture",
     "subcategory": "Bed Frame",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "This Opal Bed is the perfect combination of luxury and durability. Crafted from solid wood for both beauty and strength, it's ideal for any style of bedroom. Wrap yourself in style and comfort today. Wrap yourself in style and comfort today.",
     "material": "Mango Solid Wood",
     "finish": "Light Walnut",
@@ -497,7 +495,9 @@
       "/images/products/opal-solid-wood-bed/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-025",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-026",
@@ -505,8 +505,6 @@
     "name": "Tawi Bedside Table",
     "category": "Bedroom Furniture",
     "subcategory": "Bedside Table",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Elevate your bedroom with the Tawi Bedside Table. Crafted from solid wood, this stylish and durable nightstand will add a touch of sophistication to your space. Enjoy the benefits of a sturdy surface to hold your essentials and enhance the overall aesthetic of your room. Enhance the...",
     "material": "Solid Wood",
     "finish": "Light Walnut",
@@ -517,7 +515,9 @@
       "/images/products/tawi-bedside-table/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-026",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-027",
@@ -525,8 +525,6 @@
     "name": "Golden Peacock Wardrobe",
     "category": "Bedroom Furniture",
     "subcategory": "Wardrobe",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Golden Peacock Wardrobe - Transform your interior with this regal storage masterpiece. Handcrafted from solid mango wood, this luxurious wardrobe marries timeless elegance with everyday functionality. The sophisticated beige finish, adorned with refined gold accents, creates an...",
     "material": "Mango Wood",
     "finish": "Beige Color with Refined Gold Accents",
@@ -537,7 +535,9 @@
       "/images/products/golden-peacock-wardrobe/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-027",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-028",
@@ -545,8 +545,6 @@
     "name": "Divit Bedside Table",
     "category": "Bedroom Furniture",
     "subcategory": "Bedside Table",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Divit Bedside Table Collection pairs darkly-stained Sheesham Solid with pops of color, for a subtly colorful, contemporary piece that will provide stylish storage space in your home. In an eclectic style that takes inspiration from mid-century furniture pieces, and a large drawer in...",
     "material": "Sheesham Solid Wood & Powder Coated Iron Legs",
     "finish": "Walnut",
@@ -557,7 +555,9 @@
       "/images/products/divit-bedside-table/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-028",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-029",
@@ -565,8 +565,6 @@
     "name": "Aria Arch Upholstered Bed",
     "category": "Bedroom Furniture",
     "subcategory": "Upholstered Bed",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "A sculptural statement in wood and upholstery. The Aria Arch Upholstered Bed brings together soft, contemporary upholstery and the warmth of natural wood in a beautifully balanced silhouette. Its defining feature is the elegant curved wooden frame that rises around the upholstered...",
     "material": "solid sagwaan wood & plywood, upholstery and cushioning",
     "finish": "Natural wood with upholstered finish",
@@ -577,7 +575,9 @@
       "/images/products/aria-arch-upholstered-bed/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-029",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-030",
@@ -585,8 +585,6 @@
     "name": "The Diamant Royale Bedside Table",
     "category": "Bedroom Furniture",
     "subcategory": "Bedside Table",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Luxury Black & Ivory Geometric Diamond Inlay Bedside Table with Single Drawer & Open Storage Shelf. Geometric Artistry. Timeless Contrast. Refined Luxury. Elevate your bedroom with the striking sophistication of The Diamant Royale Bedside Table, an exquisite statement piece that brings...",
     "material": "Bone Inlay or Mother of Pearl (MOP)",
     "finish": "Smooth decorative monochromatic finish · Black and Ivory White with Gold-Tone Hardware",
@@ -597,7 +595,9 @@
       "/images/products/the-diamant-royale-bedside-table/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-030",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-031",
@@ -605,8 +605,6 @@
     "name": "The Nuvola Bouclé Bench",
     "category": "Bedroom Furniture",
     "subcategory": "Bedroom Bench",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Luxury Ivory Bouclé Upholstered Bench with Organic Oval Seat and Sculptural Wooden Legs. Cloud-Like Comfort. Organic Curves. Timeless Sophistication. Discover the beauty of soft sculptural design with The Nuvola Bouclé Bench, an elegant contemporary seating piece that combines inviting...",
     "material": "Bouclé Upholstery",
     "finish": "",
@@ -617,7 +615,9 @@
       "/images/products/the-nuvola-boucl-bench/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-031",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-032",
@@ -625,8 +625,6 @@
     "name": "Inlay Chest of Drawers - Waterfall",
     "category": "Bedroom Furniture",
     "subcategory": "Chest of Drawers",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Introducing our stunning three-drawer dresser, a luxurious addition to elevate your bedroom decor. Crafted in a beautiful waterfall pattern, this dresser is more than just storage—it's a work of art. Each piece is meticulously handcrafted using smart stripes and the mesmerizing art of...",
     "material": "Bone Inlay / Mother of Pearl",
     "finish": "Black, White, Teal Blue, Sea Green, Grey, Indigo",
@@ -637,7 +635,9 @@
       "/images/products/inlay-chest-of-drawers-waterfall/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-032",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-033",
@@ -645,8 +645,6 @@
     "name": "Joanna Study Desk",
     "category": "Office & Storage",
     "subcategory": "Study Desk",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "A dedicated workspace can make everyday routines feel more organised. The Joanna Study Desk brings a contemporary touch to your home, offering a practical setting for writing, reading or working on a laptop. Its clean, understated look makes this modern writing desk for home easy to...",
     "material": "Mango Wood & Emerald Vein Edition Stone",
     "finish": "Warm Natural Finish with Emerald Vein Edition Stone",
@@ -657,7 +655,9 @@
       "/images/products/joanna-study-desk/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-033",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-034",
@@ -665,8 +665,6 @@
     "name": "Diamond Bookcase",
     "category": "Office & Storage",
     "subcategory": "Bookcase",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Diamond Bookcase is a solid piece of furniture with a clear Golden and Walnut finish. The hand-pasted Diamonds decorate this elegant yet simple design, featuring raised edges that are notched at the corners. This beautiful wooden bookcase will add elegance to any room in your home.",
     "material": "Mango Wood",
     "finish": "Walnut & Golden",
@@ -677,7 +675,9 @@
       "/images/products/diamond-bookcase/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-034",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-035",
@@ -685,8 +685,6 @@
     "name": "Whiteman TV Unit",
     "category": "Office & Storage",
     "subcategory": "Media Unit",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Whiteman TV Unit Transform your living space with this elegant rattan TV unit that seamlessly blends natural beauty with functional design. Crafted from sustainable rattan, it brings warmth and texture to any room while providing ample storage for your entertainment essentials. The light...",
     "material": "Solid Wood & Rattan",
     "finish": "Charcoal",
@@ -697,7 +695,9 @@
       "/images/products/whiteman-tv-unit/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-035",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-036",
@@ -705,8 +705,6 @@
     "name": "Alpha Cabinet",
     "category": "Office & Storage",
     "subcategory": "Storage Cabinet",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Introducing the Alpha Cabinet, a sturdy and stylish addition to any room. Crafted from solid wood and completed with Danish Cord detailing, this cabinet provides both functionality and charm. Versatile and durable, it's the perfect addition to your interior design. Perfect storage...",
     "material": "Solid Wood & Danish Cord",
     "finish": "Natural",
@@ -717,7 +715,9 @@
       "/images/products/alpha-cabinet/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-036",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-037",
@@ -725,8 +725,6 @@
     "name": "Inlay Study Table/Desk - Morrisson",
     "category": "Office & Storage",
     "subcategory": "Study Desk",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Elevate your space with the exquisite Morrison Pattern Inlay Desk. Painted with matching colors, this stunning piece is crafted to impress. Product Dimensions: 53 (Length) X 20 (Depth) X 30 (Height) Inches. Experience elegance and sophistication with the Morrison Pattern Desk, a true...",
     "material": "Bone, Wood, Resin",
     "finish": "Black & White · Indigo, Black, Grey, Teal Blue, Sea Green",
@@ -737,7 +735,9 @@
       "/images/products/inlay-study-table-desk-morrisson/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-037",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-038",
@@ -745,8 +745,6 @@
     "name": "The Windsor Checkerboard Inlay Cabinet",
     "category": "Office & Storage",
     "subcategory": "Storage Cabinet",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "A bold and stylish storage solution designed to make an impact with 7 drawers. Its striking black-and-white checkerboard pattern, a perfect blend of traditional artistry and modern aesthetics. Handcrafted, the intricate inlay design is meticulously created by skilled artisans. The...",
     "material": "hand-selected Bone, Resin, Engineered Wood",
     "finish": "Classic Black & White Checkerboard",
@@ -757,7 +755,9 @@
       "/images/products/the-windsor-checkerboard-inlay-cabinet/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-038",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-039",
@@ -765,8 +765,6 @@
     "name": "The Protea Floral Bone Inlay Media Console",
     "category": "Office & Storage",
     "subcategory": "Media Console",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Botanical Artistry Meets Contemporary Architectural Design. A captivating expression of botanical beauty and architectural sophistication, The Protea Media Console transforms functional living room furniture into a distinctive work of decorative art. Featuring an exquisite composition of...",
     "material": "Bone Inlay or Mother of Pearl Inlay",
     "finish": "Deep burgundy · Burgundy and ivory",
@@ -777,7 +775,9 @@
       "/images/products/the-protea-floral-bone-inlay-media-console/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-039",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-040",
@@ -785,8 +785,6 @@
     "name": "Inlay Storage Cabinet - Snowdrop",
     "category": "Office & Storage",
     "subcategory": "Storage Cabinet",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Our splendid snowdrop wooden cupboard has been painted in a rich indigo blue and then expertly decorated with bone inlay. The bright inlay is arranged in an intricate snowdrop and slender leaf design, highlighted beautifully by the deep blue. The classic cupboard shape is enhanced with...",
     "material": "Bone & MOP, Engineered Wood, Resin & Brass",
     "finish": "Indigo",
@@ -797,7 +795,9 @@
       "/images/products/inlay-storage-cabinet-snowdrop/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-040",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-041",
@@ -805,9 +805,7 @@
     "name": "Augusta Hand Carved Chest Of Seven Drawers",
     "category": "Designer Furniture",
     "subcategory": "Carved Wooden Furniture",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
-    "description": "Lakkadhaara brings this uniquely hand-carved chest of drawers made of mango wood with a light walnut finish. It comes with 7 roomy drawers and with an eclectic range of metal handles. The extended top frame of this dresser can be used to feature a number of functional and decorative...",
+    "description": "Handcrafted uniquely hand-carved chest of drawers made of mango wood with a light walnut finish. It comes with 7 roomy drawers and with an eclectic range of metal handles. The extended top frame of this dresser can be used to feature a number of functional and decorative...",
     "material": "Mango Wood & Engineered Wood",
     "finish": "Walnut",
     "dimensions": "L: 139.7 cm × D: 45.72 cm × H: 88.9 cm",
@@ -817,7 +815,9 @@
       "/images/products/augusta-hand-carved-chest-of-seven-drawers/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-041",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-042",
@@ -825,8 +825,6 @@
     "name": "Divi Rattan Webbed Sideboard",
     "category": "Designer Furniture",
     "subcategory": "Rattan Furniture",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "This Sideboard is handcrafted from sustainable mango wood with stylish webbed rattan panels and elegant brass legs and handles. This Sideboard would be perfect for storing clothes in the bedroom, but could also be utilised to organise clutter in other rooms in your home.",
     "material": "Mango Solid Wood & Webbed Rattan + Brass",
     "finish": "Mango Natural",
@@ -837,7 +835,9 @@
       "/images/products/divi-rattan-webbed-sideboard/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-042",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-043",
@@ -845,8 +845,6 @@
     "name": "Rajasthani Carved Wooden Jharokha",
     "category": "Designer Furniture",
     "subcategory": "Carved Architectural Piece",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Rajasthani carved wooden frame is an excellent addition to your interior. The contrasting grooves of natural wood give it a unique look. The frame can be used to place a favorite memory and can be gifted to family and friends.",
     "material": "Sheesham Wood",
     "finish": "Natural",
@@ -857,7 +855,9 @@
       "/images/products/rajasthani-carved-wooden-jharokha/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-043",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-044",
@@ -865,8 +865,6 @@
     "name": "Cobbler Arm Chair",
     "category": "Designer Furniture",
     "subcategory": "Sculptural Armchair",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "The Cobbler Armchair merges comfort with artistic flair. Sink into plush, soft fabric that invites hours of relaxation, while sculptural oak legs carved as high-heeled shoes command attention. Hand-crafted from solid oak, the frame delivers stability and warmth that beautifully contrasts...",
     "material": "Oak Wood & Plush Fabric Upholstery",
     "finish": "Natural Brown & Upholstery",
@@ -877,7 +875,9 @@
       "/images/products/cobbler-arm-chair/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-044",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-045",
@@ -885,8 +885,6 @@
     "name": "THE ISIS COFFEE TABLE - The Pharaoh Collection",
     "category": "Designer Furniture",
     "subcategory": "Bone Inlay Statement Table",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Egyptian-Inspired Winged Goddess Bone Inlay Coffee Table. Inspired by the grandeur and symbolism of Ancient Egypt, The Isis Coffee Table brings together mythology, geometry and artisanal craftsmanship in one distinctive statement piece. The centre of the tabletop features an intricately...",
     "material": "Plywood construction",
     "finish": "High-quality protective finish · Black",
@@ -897,7 +895,9 @@
       "/images/products/the-isis-coffee-table-the-pharaoh-collection/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-045",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-046",
@@ -905,8 +905,6 @@
     "name": "Rumi: The Finest Handcrafted Waterfall Bone-Inlay Sideboard for Timeless Luxury",
     "category": "Designer Furniture",
     "subcategory": "Mother of Pearl Sideboard",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Rumi is a stunning waterfall-style sideboard that seamlessly fuses modern design with centuries-old bone-inlay craftsmanship. Its gently curved silhouette, almond-hued resin, and natural bone inlay—enhanced by brass accents—create an exquisite statement piece for any interior. Generous...",
     "material": "Bone & Mother-of-Pearl Inlay, Resin, Brass, MDF/Birch Ply (with mango wood supports)",
     "finish": "Black, Grey, Peach",
@@ -917,7 +915,9 @@
       "/images/products/rumi-the-finest-handcrafted-waterfall-bone-inlay-sideboard-for-timeless-luxury/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-046",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-047",
@@ -925,8 +925,6 @@
     "name": "Round Nesting Coffee Table - Sunstrike (Bone Inlay)",
     "category": "Designer Furniture",
     "subcategory": "Bone Inlay Nested Tables",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Introducing our Round Nesting Coffee Table – a versatile and stylish addition to your living space that offers both functionality and aesthetic appeal. Meticulously crafted, this set of nesting tables is designed to be a statement piece, providing a dynamic and flexible arrangement for...",
     "material": "Bone & MOP, Engineered Wood, Resin & Brass",
     "finish": "Black & White · Black, Grey, Indigo, Teal Blue, Sea Green",
@@ -937,7 +935,9 @@
       "/images/products/round-nesting-coffee-table-sunstrike-bone-inlay/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-047",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-048",
@@ -945,8 +945,6 @@
     "name": "Lyon Christian Rattan Sideboard",
     "category": "Designer Furniture",
     "subcategory": "Rattan & Teak Sideboard",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Designed exclusively for the modern home, this premium Lyon Christian Rattan Sideboard is the perfect way to add a touch of luxury to any room! Boasting a unique Rattan material that's sure to stand out, it's the ideal piece to give your space a timeless chic look. Get ready to up your...",
     "material": "Teak Wood & Natural Rattan",
     "finish": "Raw Wood",
@@ -957,7 +955,9 @@
       "/images/products/lyon-christian-rattan-sideboard/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-048",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-049",
@@ -965,8 +965,6 @@
     "name": "Vyas Carved Mirror",
     "category": "Home Décor & Lighting",
     "subcategory": "Carved Mirror",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Handcrafted wall mirror framed in solid mango wood with intricate artisanal carving and a distressed light walnut finish.",
     "material": "Solid Mango Wood & Glass",
     "finish": "Distress Light Walnut",
@@ -977,7 +975,9 @@
       "/images/products/vyas-carved-mirror/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-049",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-050",
@@ -985,8 +985,6 @@
     "name": "Nakul Carved Mirror",
     "category": "Home Décor & Lighting",
     "subcategory": "Carved Mirror",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Our Nakul Carved mirror is an eye catching piece on any wall. Upgrade your wall space with this natural wood mirror. The frame is made from solid wood that has been sanded and stained in a multicolor finish.",
     "material": "Mango Wood and Glass",
     "finish": "Multi Color",
@@ -997,7 +995,9 @@
       "/images/products/nakul-carved-mirror/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-050",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-051",
@@ -1005,8 +1005,6 @@
     "name": "Rajasthani Carved Wall Clock In Teak",
     "category": "Home Décor & Lighting",
     "subcategory": "Carved Wall Clock",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "This wall clock is hand-carved by skilled artisans in Barmer Rajasthan, India. It is a unique piece, with each detail exquisitely crafted by our talented artisans. A beautiful piece of art, this intricately carved wooden clock resembles the stunning architecture of Rajasthan. It is as...",
     "material": "Teak Wood",
     "finish": "Dark Walnut",
@@ -1017,7 +1015,9 @@
       "/images/products/rajasthani-carved-wall-clock-in-teak/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-051",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-052",
@@ -1025,8 +1025,6 @@
     "name": "Vakula Carved Mirror",
     "category": "Home Décor & Lighting",
     "subcategory": "Carved Mirror",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Our Vakula Carved mirror is an eye catching piece on any wall. Upgrade your wall space with this natural wood mirror. The frame is made from solid wood that has been sanded and stained in a multicolor finish.",
     "material": "Solid Mango Wood & Glass",
     "finish": "Multi Color",
@@ -1037,7 +1035,9 @@
       "/images/products/vakula-carved-mirror/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-052",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-053",
@@ -1045,8 +1045,6 @@
     "name": "Metal Arch Full Length Mirror with Stand",
     "category": "Home Décor & Lighting",
     "subcategory": "Full-Length Mirror",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Elevate Your Space with Our Trending Arch-Shaped Full-Length Mirror. Step into a world where contemporary design meets classic elegance with our arch-shaped full-length mirror. This piece, with its delicate and intriguing metal frame, effortlessly illuminates any space, from your living...",
     "material": "Available in Steel and Aluminium frames",
     "finish": "Gold, Rose gold, Black, White",
@@ -1057,7 +1055,9 @@
       "/images/products/metal-arch-full-length-mirror-with-stand/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-053",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-054",
@@ -1065,8 +1065,6 @@
     "name": "Vintage Morrocan Antique Mirror in Metal Frame",
     "category": "Home Décor & Lighting",
     "subcategory": "Antique Metal Mirror",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Immerse your spaces in the gentle glow of our mirror, adorned with a delicate and intriguing metal frame, designed to brighten any room from your living area and bedroom to your hallway. This essential accessory, encased in a sleek metal frame, not only serves as a perfect wall feature...",
     "material": "Aluminium",
     "finish": "Gold, Dark Brown",
@@ -1077,7 +1075,9 @@
       "/images/products/vintage-morrocan-antique-mirror-in-metal-frame/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-054",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-055",
@@ -1085,8 +1085,6 @@
     "name": "Twin Palm - Table Lamp",
     "category": "Home Décor & Lighting",
     "subcategory": "Table Lamp",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "A very detailed model of a palm tree makes this table lamp a quirky addition to your room, a statement on its own or combine it with tropical print wall paper for a full tropical theme. The gold leaf finish adds an element of opulence, topped off with a black cotton drum shade for a...",
     "material": "Metal, Handknit Textile",
     "finish": "",
@@ -1097,7 +1095,9 @@
       "/images/products/twin-palm-table-lamp/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-055",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-056",
@@ -1105,8 +1105,6 @@
     "name": "Handknit Ancient Sands Tapestry",
     "category": "Home Décor & Lighting",
     "subcategory": "Handcrafted Tapestry",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Transform your space into a captivating oasis with the Ancient Sands Tapestry. Inspired by ancient civilizations, this intricately woven tapestry depicts a mesmerizing scene of desert dunes, pyramids, and mystical symbols. Crafted with high-quality materials, it brings a touch of cultural...",
     "material": "Handknit Textile",
     "finish": "",
@@ -1117,7 +1115,9 @@
       "/images/products/handknit-ancient-sands-tapestry/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-056",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-057",
@@ -1125,8 +1125,6 @@
     "name": "Tamaki Hand Carved Plate",
     "category": "Serveware & Tabletop",
     "subcategory": "Hand-Carved Plates",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Tamaki Hand Carved Plate are perfect for dining, serving or home décor, and more than that, they are pieces of artwork inspired by kiwi eco lifestyle. These gorgeous wooden plates get their start as a plank of solid wood, hand-carved and shaped to create a curve-rimmed round to layer all...",
     "material": "Sheesham Wood",
     "finish": "Food Safe Wood",
@@ -1137,7 +1135,9 @@
       "/images/products/tamaki-hand-carved-plate/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-057",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-058",
@@ -1145,8 +1145,6 @@
     "name": "Mitsuki Serving Plate",
     "category": "Serveware & Tabletop",
     "subcategory": "Serving Plate",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
     "description": "Mitsuki Serving Plate are perfect for dining, serving or home décor, and more than that, they are pieces of artwork inspired by kiwi eco lifestyle. We are dedicated to design stylish and quality wooden items to build a natural and warm aura for your lovely home. Use soft sponge in warm...",
     "material": "",
     "finish": "",
@@ -1156,7 +1154,9 @@
       "/images/products/mitsuki-serving-plate/02.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-058",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-059",
@@ -1164,9 +1164,7 @@
     "name": "Fumiko Rectangular Bowl",
     "category": "Serveware & Tabletop",
     "subcategory": "Wooden Serving Bowl",
-    "sourceBrand": "Lakkadhaara",
-    "sourceUrl": "",
-    "description": "Lakkadhaara brings Fumiko Rectangular Bowl for serving salads or seasoned stir-frys in this large bowl. Hand-carved from acacia wood, this bowl makes the perfect addition to any meal. Additional Details: Food-safe. As with all handmade items, variations will occur. How To Keep: Use a soft...",
+    "description": "Handcrafted Fumiko Rectangular Bowl for serving salads or seasoned stir-frys in this large bowl. Hand-carved from acacia wood, this bowl makes the perfect addition to any meal. Additional Details: Food-safe. As with all handmade items, variations will occur. How To Keep: Use a soft...",
     "material": "Solid Wood",
     "finish": "Natural",
     "dimensions": "L: 30 cm × W: 18.5 cm × H: 7.5 cm",
@@ -1176,7 +1174,9 @@
       "/images/products/fumiko-rectangular-bowl/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-059",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-060",
@@ -1184,8 +1184,6 @@
     "name": "Classic Leather Tray",
     "category": "Serveware & Tabletop",
     "subcategory": "Serving Tray",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "The rectangular handmade leather tray can be used as decorative accents. It can be used as an ottoman tray, an organiser or a breakfast tray. It is indeed a great gift idea. Exclusively handcrafted leather rectangular trays highlight the craftsmanship with carefully smoothed edges &...",
     "material": "Leather",
     "finish": "Rose Gold, Cherry Red, Tan Croco, Black, Ink Blue, Bottle Green · Navy Blue, Rose gold, Black, Bottle green, walnut Brown, Pink, Gold, Cream, Cream Twill",
@@ -1196,7 +1194,9 @@
       "/images/products/classic-leather-tray/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-060",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-061",
@@ -1204,8 +1204,6 @@
     "name": "Opulence Tray & Platter Set",
     "category": "Serveware & Tabletop",
     "subcategory": "Serving Tray & Platter Set",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Introducing our exquisite serve ware set, designed to elevate your hosting experience with its stunning white colour and intricate flora and fauna theme. Crafted to complement any household, this set is a harmonious blend of beauty and functionality. Included in this set are three...",
     "material": "Engineered wood , Golden embossed Resin , Lacquer coating",
     "finish": "",
@@ -1216,7 +1214,9 @@
       "/images/products/opulence-tray-platter-set/03.webp"
     ],
     "featured": true,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-061",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-062",
@@ -1224,8 +1224,6 @@
     "name": "Pizza Platter - Golden Bird",
     "category": "Serveware & Tabletop",
     "subcategory": "Serving Platter",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Serve your yummy treats on this lovely handmade mango-wood platter and leave your guests gushing! This beautiful bird print with golden embossing will brighten up your table and is a perfect purchase to uplift and transform your tablescape. This product is enamelled resin coat with a...",
     "material": "",
     "finish": "",
@@ -1236,7 +1234,9 @@
       "/images/products/pizza-platter-golden-bird/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-062",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-063",
@@ -1244,8 +1244,6 @@
     "name": "Bone Inlay Cake/ Display Stand",
     "category": "Serveware & Tabletop",
     "subcategory": "Display Stand",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Change your style of displaying and presenting your beautiful desserts by placing them on this beautiful cake stand. This beautifully designed, all-natural bone inlay cake stand really makes the difference! Now, you can present your delicious cakes, pastries, cheese, and more! It can be...",
     "material": "Bone Inlay",
     "finish": "Blue, Pink, Yellow",
@@ -1256,7 +1254,9 @@
       "/images/products/bone-inlay-cake-display-stand/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-063",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-064",
@@ -1264,8 +1264,6 @@
     "name": "Leather Tissue box - Twill Cream",
     "category": "Serveware & Tabletop",
     "subcategory": "Tissue Box",
-    "sourceBrand": "CasaGold",
-    "sourceUrl": "",
     "description": "Entertain your guests in style with this beautiful tissue holder. A handcrafted design in faux leather and chequered style. A Simple elegant tissue box for modern homes. This is not only a functional piece to cover tissue’s but also a true conversation item. Click images for greater...",
     "material": "MDF & Faux Leather",
     "finish": "Cream",
@@ -1276,6 +1274,8 @@
       "/images/products/leather-tissue-box-twill-cream/03.webp"
     ],
     "featured": false,
-    "status": "active"
+    "status": "active",
+    "aavoraRef": "AV-CAT-064",
+    "availabilityStatus": "Availability to be confirmed"
   }
 ]

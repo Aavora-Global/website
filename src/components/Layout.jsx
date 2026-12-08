@@ -223,6 +223,19 @@ export default function Layout({ children }) {
         </div>
       </footer>
 
+      <a
+        className="floating-whatsapp-btn"
+        href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
+          "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement."
+        )}`}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Quick WhatsApp enquiry with Aavora Global"
+      >
+        <MessageCircle size={17} aria-hidden="true" />
+        <span>WhatsApp</span>
+      </a>
+
       {privacyOpen && <PrivacyDialog onClose={() => setPrivacyOpen(false)} />}
     </>
   );

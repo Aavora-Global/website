@@ -17,7 +17,9 @@
       "/images/saudi-tables/tisbury-8-seater-dining-table/01.webp",
       "/images/saudi-tables/tisbury-8-seater-dining-table/02.webp",
       "/images/saudi-tables/tisbury-8-seater-dining-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-001",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-02",
@@ -37,7 +39,9 @@
       "/images/saudi-tables/harrison-dining-table/01.webp",
       "/images/saudi-tables/harrison-dining-table/02.webp",
       "/images/saudi-tables/harrison-dining-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-002",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-03",
@@ -57,7 +61,9 @@
       "/images/saudi-tables/anton-dining-table/01.webp",
       "/images/saudi-tables/anton-dining-table/02.webp",
       "/images/saudi-tables/anton-dining-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-003",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-04",
@@ -77,7 +83,9 @@
       "/images/saudi-tables/bone-inlay-dining-table-cascade/01.webp",
       "/images/saudi-tables/bone-inlay-dining-table-cascade/02.webp",
       "/images/saudi-tables/bone-inlay-dining-table-cascade/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-004",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-05",
@@ -97,7 +105,9 @@
       "/images/saudi-tables/zeta-coffee-table/01.webp",
       "/images/saudi-tables/zeta-coffee-table/02.webp",
       "/images/saudi-tables/zeta-coffee-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-005",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-06",
@@ -117,7 +127,9 @@
       "/images/saudi-tables/jhanjhar-coffee-table/01.webp",
       "/images/saudi-tables/jhanjhar-coffee-table/02.webp",
       "/images/saudi-tables/jhanjhar-coffee-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-006",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-07",
@@ -137,7 +149,9 @@
       "/images/saudi-tables/cleo-noor-inlay-coffee-table/01.webp",
       "/images/saudi-tables/cleo-noor-inlay-coffee-table/02.webp",
       "/images/saudi-tables/cleo-noor-inlay-coffee-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-007",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-08",
@@ -157,7 +171,9 @@
       "/images/saudi-tables/jordan-oval-inlay-coffee-table/01.webp",
       "/images/saudi-tables/jordan-oval-inlay-coffee-table/02.webp",
       "/images/saudi-tables/jordan-oval-inlay-coffee-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-008",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-09",
@@ -177,7 +193,9 @@
       "/images/saudi-tables/tawi-console-table/01.webp",
       "/images/saudi-tables/tawi-console-table/02.webp",
       "/images/saudi-tables/tawi-console-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-009",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-10",
@@ -197,7 +215,9 @@
       "/images/saudi-tables/saga-console-table/01.webp",
       "/images/saudi-tables/saga-console-table/02.webp",
       "/images/saudi-tables/saga-console-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-010",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-11",
@@ -217,7 +237,9 @@
       "/images/saudi-tables/aztec-noir-geometric-inlay-console-table/01.webp",
       "/images/saudi-tables/aztec-noir-geometric-inlay-console-table/02.webp",
       "/images/saudi-tables/aztec-noir-geometric-inlay-console-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-011",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-12",
@@ -237,7 +259,9 @@
       "/images/saudi-tables/aurelio-sculptural-inlay-console-table/01.webp",
       "/images/saudi-tables/aurelio-sculptural-inlay-console-table/02.webp",
       "/images/saudi-tables/aurelio-sculptural-inlay-console-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-012",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-13",
@@ -257,7 +281,9 @@
       "/images/saudi-tables/freeman-side-table/01.webp",
       "/images/saudi-tables/freeman-side-table/02.webp",
       "/images/saudi-tables/freeman-side-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-013",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-14",
@@ -277,7 +303,9 @@
       "/images/saudi-tables/marcus-side-table/01.webp",
       "/images/saudi-tables/marcus-side-table/02.webp",
       "/images/saudi-tables/marcus-side-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-014",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-15",
@@ -297,7 +325,9 @@
       "/images/saudi-tables/geometric-floral-gold-leg-side-table/01.webp",
       "/images/saudi-tables/geometric-floral-gold-leg-side-table/02.webp",
       "/images/saudi-tables/geometric-floral-gold-leg-side-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-015",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-16",
@@ -317,7 +347,9 @@
       "/images/saudi-tables/rewa-nesting-table/01.webp",
       "/images/saudi-tables/rewa-nesting-table/02.webp",
       "/images/saudi-tables/rewa-nesting-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-016",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-17",
@@ -337,7 +369,9 @@
       "/images/saudi-tables/zenith-nesting-table-duo/01.webp",
       "/images/saudi-tables/zenith-nesting-table-duo/02.webp",
       "/images/saudi-tables/zenith-nesting-table-duo/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-017",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-18",
@@ -357,7 +391,9 @@
       "/images/saudi-tables/sunstrike-round-nesting-coffee-table/01.webp",
       "/images/saudi-tables/sunstrike-round-nesting-coffee-table/02.webp",
       "/images/saudi-tables/sunstrike-round-nesting-coffee-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-018",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-19",
@@ -377,7 +413,9 @@
       "/images/saudi-tables/freddy-multipurpose-table/01.webp",
       "/images/saudi-tables/freddy-multipurpose-table/02.webp",
       "/images/saudi-tables/freddy-multipurpose-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-019",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-20",
@@ -397,7 +435,9 @@
       "/images/saudi-tables/the-isis-statement-table-pharaoh-collection/01.webp",
       "/images/saudi-tables/the-isis-statement-table-pharaoh-collection/02.webp",
       "/images/saudi-tables/the-isis-statement-table-pharaoh-collection/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-020",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-21",
@@ -417,7 +457,9 @@
       "/images/saudi-tables/overlay-blanca-mother-of-pearl-drum-table/01.webp",
       "/images/saudi-tables/overlay-blanca-mother-of-pearl-drum-table/02.webp",
       "/images/saudi-tables/overlay-blanca-mother-of-pearl-drum-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-021",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-22",
@@ -437,7 +479,9 @@
       "/images/saudi-tables/joanna-study-desk/01.webp",
       "/images/saudi-tables/joanna-study-desk/02.webp",
       "/images/saudi-tables/joanna-study-desk/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-022",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-23",
@@ -457,7 +501,9 @@
       "/images/saudi-tables/anthea-solid-wood-study-table/01.webp",
       "/images/saudi-tables/anthea-solid-wood-study-table/02.webp",
       "/images/saudi-tables/anthea-solid-wood-study-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-023",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-24",
@@ -476,7 +522,9 @@
     "images": [
       "/images/saudi-tables/majestic-inlay-study-desk/01.webp",
       "/images/saudi-tables/majestic-inlay-study-desk/02.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-024",
+    "availabilityStatus": "Made to order"
   },
   {
     "id": "ag-ksa-25",
@@ -496,7 +544,9 @@
       "/images/saudi-tables/tawi-bedside-table/01.webp",
       "/images/saudi-tables/tawi-bedside-table/02.webp",
       "/images/saudi-tables/tawi-bedside-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-025",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-26",
@@ -516,7 +566,9 @@
       "/images/saudi-tables/divit-bedside-table/01.webp",
       "/images/saudi-tables/divit-bedside-table/02.webp",
       "/images/saudi-tables/divit-bedside-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-026",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-27",
@@ -536,7 +588,9 @@
       "/images/saudi-tables/eclipse-bedside-table/01.webp",
       "/images/saudi-tables/eclipse-bedside-table/02.webp",
       "/images/saudi-tables/eclipse-bedside-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-027",
+    "availabilityStatus": "Availability to be confirmed"
   },
   {
     "id": "ag-ksa-28",
@@ -556,6 +610,8 @@
       "/images/saudi-tables/verdant-luxe-bone-inlay-bedside-table/01.webp",
       "/images/saudi-tables/verdant-luxe-bone-inlay-bedside-table/02.webp",
       "/images/saudi-tables/verdant-luxe-bone-inlay-bedside-table/03.webp"
-    ]
+    ],
+    "aavoraRef": "AV-KSA-028",
+    "availabilityStatus": "Made to order"
   }
 ]

@@ -32,6 +32,7 @@ for (const item of saudiTables) {
   if (!mergedMap.has(key)) {
     mergedMap.set(key, {
       id: item.id,
+      aavoraRef: item.aavoraRef || item.id.toUpperCase(),
       slug: item.slug,
       name: item.name,
       category: item.category,
@@ -55,6 +56,7 @@ for (const item of catalogueProducts) {
   if (!mergedMap.has(key)) {
     mergedMap.set(key, {
       id: item.id,
+      aavoraRef: item.aavoraRef || item.id.toUpperCase(),
       slug: item.slug,
       name: item.name,
       category: item.subcategory || item.category,
