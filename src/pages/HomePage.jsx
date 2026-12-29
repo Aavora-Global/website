@@ -33,6 +33,7 @@ import {
   WHATSAPP_BASE_URL,
   WHATSAPP_NUMBER_TELEPHONE,
 } from "../components/EnquiryForm";
+import { BRASS_STATUES_CATALOG } from "../data/brassCatalog";
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
 import { STRATEGIC_COLLECTIONS } from "../data/strategicCollections";
 
@@ -132,9 +133,7 @@ const FALLBACK_HERO_IMG =
 
 export default function HomePage() {
   const [quoteProduct, setQuoteProduct] = useState(null);
-  const [heroSrc, setHeroSrc] = useState(
-    "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=85"
-  );
+  const [heroSrc, setHeroSrc] = useState("/images/luxury/luxury-entry-hero.webp");
   const featuredProducts = activeProducts.filter((p) => p.featured).slice(0, 8);
 
   return (
@@ -146,55 +145,96 @@ export default function HomePage() {
         jsonLd={ORG_JSON_LD}
       />
 
-      {/* 1. Premium Hero */}
-      <section className="hero" aria-labelledby="hero-title">
+      {/* 1. Premium Aavora Luxury Hero */}
+      <section className="hero lux-home-hero" aria-labelledby="hero-title">
         <img
           className="hero-image"
           src={heroSrc}
           onError={() => {
             if (heroSrc !== FALLBACK_HERO_IMG) setHeroSrc(FALLBACK_HERO_IMG);
           }}
-          alt="Sunlit architectural interior with natural wood and upholstered furniture"
+          alt="Aavora Luxury antique brass sculptures and dark walnut handcrafted furniture"
           fetchPriority="high"
         />
         <div className="hero-shade" />
         <div className="hero-content">
           <p className="eyebrow hero-eyebrow">
-            CURATED FURNITURE &amp; ARTISANAL SOURCING FROM INDIA
+            AAVORA LUXURY · INDIA CRAFTSMANSHIP, BRASS &amp; ARCHITECTURAL FURNITURE
           </p>
           <h1 id="hero-title">
-            Furniture &amp; Artisanal Sourcing from India
+            Premium Brass Statues &amp; Handcrafted Indian Furniture
           </h1>
           <p className="hero-copy">
-            Distinctive furniture, handcrafted statement pieces and bespoke sourcing for
-            interior designers, architects, hospitality projects and premium buyers worldwide.
+            Curated heirloom Indian metalwork, solid wood furniture, and bespoke sourcing for
+            international retailers, luxury hotels, interior designers, and furniture wholesalers.
           </p>
           <div className="hero-actions">
-            <PrimaryButton tone="light" to="/collections">
-              <IconText>Explore Collections</IconText>
+            <PrimaryButton tone="light" to="/luxury/brass">
+              <IconText>Brass Statues (₹1,600/kg)</IconText>
               <ArrowRight size={15} aria-hidden="true" />
             </PrimaryButton>
-            <SecondaryButton tone="light-outline" to="/request-a-quote">
-              <IconText>Discuss Your Requirements</IconText>
+            <SecondaryButton tone="light-outline" to="/collections">
+              <IconText>Furniture Collections</IconText>
               <ArrowUpRight size={15} aria-hidden="true" />
             </SecondaryButton>
-            <SecondaryButton
-              tone="light-outline"
-              href={HERO_WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <IconText icon={MessageCircle} iconSize={15}>
-                WhatsApp
-              </IconText>
+            <SecondaryButton tone="light-outline" to="/essentials">
+              <IconText>Aavora Essentials (Agri &amp; Spices)</IconText>
+              <ArrowRight size={15} aria-hidden="true" />
             </SecondaryButton>
           </div>
         </div>
-        <a className="hero-scroll" href="#sourcing-approach" aria-label="Scroll to sourcing approach">
+        <a className="hero-scroll" href="#brass-showcase" aria-label="Scroll to brass collection">
           <IconText icon={ArrowDown} iconSize={14}>
-            Discover Aavora
+            Discover Aavora Luxury
           </IconText>
         </a>
+      </section>
+
+      {/* 1B. Brass Statues & Sculptures Division Feature (₹1,600/kg) */}
+      <section className="lux-section" id="brass-showcase" aria-labelledby="home-brass-heading">
+        <div className="lux-section-head">
+          <div>
+            <p className="lux-eyebrow">HANDCRAFTED METALWORK · INDICATIVE RATE ₹1,600 / KG</p>
+            <h2 id="home-brass-heading">Brass Statues &amp; Decorative Sculptures</h2>
+          </div>
+          <Link className="text-link lux-text-link" to="/luxury/brass">
+            <IconText>View Full Brass &amp; Furniture Catalogue</IconText>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="lux-grid">
+          {BRASS_STATUES_CATALOG.map((item) => (
+            <article className="lux-card" key={item.id}>
+              <Link to="/luxury/brass" className="lux-card-media">
+                <img src={item.image} alt={`${item.name} — Aavora Luxury India`} loading="eager" />
+                <span className="lux-price-pill">{item.priceLabel}</span>
+              </Link>
+              <div className="lux-card-body">
+                <div className="lux-card-meta">
+                  <span>{item.group}</span>
+                  <span>{item.aavoraRef}</span>
+                </div>
+                <h3>
+                  <Link to="/luxury/brass">{item.name}</Link>
+                </h3>
+                <p className="lux-card-desc">{item.description}</p>
+                <div className="lux-card-actions">
+                  <Link to="/luxury/brass" className="lux-btn-toggle">
+                    <span>Specifications</span>
+                  </Link>
+                  <Link
+                    to={`/luxury/brass?product=${encodeURIComponent(item.name)}#luxury-quotation`}
+                    className="lux-btn-quote"
+                  >
+                    <span>Request Quotation</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* 2. Sourcing Approach */}

@@ -1,4 +1,6 @@
 import { Link, Route, Routes } from "react-router-dom";
+import { DivisionProvider } from "./context/DivisionContext";
+import DivisionEntryModal from "./components/DivisionEntryModal";
 import Layout from "./components/Layout";
 import SeoHead from "./components/SeoHead";
 import AboutPage from "./pages/AboutPage";
@@ -7,8 +9,10 @@ import CollectionsPage from "./pages/CollectionsPage";
 import ContactPage from "./pages/ContactPage";
 import CustomSourcingPage from "./pages/CustomSourcingPage";
 import DesignersPage from "./pages/DesignersPage";
+import EssentialsPage from "./pages/EssentialsPage";
 import HomePage from "./pages/HomePage";
 import IndustriesPage from "./pages/IndustriesPage";
+import LuxuryBrassPage from "./pages/LuxuryBrassPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import ProjectSourcingPage from "./pages/ProjectSourcingPage";
 import RequestQuotePage from "./pages/RequestQuotePage";
@@ -33,15 +37,15 @@ function NotFoundPage() {
         <p className="eyebrow">404</p>
         <h1 id="not-found-title">Page not found</h1>
         <p>
-          The page you are looking for is not available. Explore our furniture
-          collections or return to the homepage.
+          The page you are looking for is not available. Choose Aavora Luxury or
+          Aavora Essentials to continue browsing.
         </p>
         <div className="inline-actions" style={{ justifyContent: "center" }}>
-          <Link className="button button-forest" to="/collections">
-            Explore Collections
+          <Link className="button button-forest" to="/luxury/brass">
+            Explore Aavora Luxury
           </Link>
-          <Link className="button button-dark" to="/">
-            Return Home
+          <Link className="button button-dark" to="/essentials">
+            Explore Aavora Essentials
           </Link>
         </div>
       </section>
@@ -51,28 +55,43 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/collections" element={<CollectionsPage />} />
-        <Route path="/collections/bone-inlay" element={<BoneInlayPage />} />
-        <Route path="/collections/mother-of-pearl" element={<MotherOfPearlPage />} />
-        <Route path="/collections/statement-pieces" element={<StatementPiecesPage />} />
-        <Route path="/collections/designer-furniture" element={<DesignerFurniturePage />} />
-        <Route path="/saudi-tables" element={<SaudiTablesPage />} />
-        <Route path="/for-designers" element={<DesignersPage />} />
-        <Route path="/designers" element={<DesignersPage />} />
-        <Route path="/custom-sourcing" element={<CustomSourcingPage />} />
-        <Route path="/project-sourcing" element={<ProjectSourcingPage />} />
-        <Route path="/request-a-quote" element={<RequestQuotePage />} />
-        <Route path="/catalogue" element={<CataloguePage />} />
-        <Route path="/catalogue/:slug" element={<ProductDetailPage />} />
-        <Route path="/sourcing-solutions" element={<SourcingSolutionsPage />} />
-        <Route path="/industries" element={<IndustriesPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Layout>
+    <DivisionProvider>
+      <DivisionEntryModal />
+      <Layout>
+        <Routes>
+          {/* Division 1: Aavora Luxury */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/luxury" element={<HomePage />} />
+          <Route path="/luxury/brass" element={<LuxuryBrassPage />} />
+          <Route path="/collections" element={<CollectionsPage />} />
+          <Route path="/collections/bone-inlay" element={<BoneInlayPage />} />
+          <Route path="/collections/mother-of-pearl" element={<MotherOfPearlPage />} />
+          <Route path="/collections/statement-pieces" element={<StatementPiecesPage />} />
+          <Route path="/collections/designer-furniture" element={<DesignerFurniturePage />} />
+          <Route path="/saudi-tables" element={<SaudiTablesPage />} />
+          <Route path="/for-designers" element={<DesignersPage />} />
+          <Route path="/designers" element={<DesignersPage />} />
+          <Route path="/custom-sourcing" element={<CustomSourcingPage />} />
+          <Route path="/project-sourcing" element={<ProjectSourcingPage />} />
+          <Route path="/request-a-quote" element={<RequestQuotePage />} />
+          <Route path="/catalogue" element={<CataloguePage />} />
+          <Route path="/catalogue/:slug" element={<ProductDetailPage />} />
+          <Route path="/sourcing-solutions" element={<SourcingSolutionsPage />} />
+          <Route path="/industries" element={<IndustriesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+
+          {/* Division 2: Aavora Essentials (Agricultural Exports: Vegetables & Spices) */}
+          <Route path="/essentials" element={<EssentialsPage section="all" />} />
+          <Route path="/essentials/fresh-vegetables" element={<EssentialsPage section="fresh-vegetables" />} />
+          <Route path="/essentials/whole-spices" element={<EssentialsPage section="whole-spices" />} />
+          <Route path="/essentials/ground-spices" element={<EssentialsPage section="ground-spices" />} />
+          <Route path="/essentials/bulk-orders" element={<EssentialsPage section="bulk-orders" />} />
+          <Route path="/essentials/request-quotation" element={<EssentialsPage section="request-quotation" />} />
+
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Layout>
+    </DivisionProvider>
   );
 }
