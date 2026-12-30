@@ -32,6 +32,7 @@ const ESSENTIALS_TOP_NAV = [
   { label: "Fresh Vegetables", to: "/essentials/fresh-vegetables" },
   { label: "Whole Spices", to: "/essentials/whole-spices" },
   { label: "Ground Spices", to: "/essentials/ground-spices" },
+  { label: "Pulses & Rice", to: "/essentials/pulses-rice-oilseeds" },
   { label: "Bulk Orders", to: "/essentials/bulk-orders" },
   { label: "About Aavora", to: "/about" },
 ];
@@ -289,26 +290,43 @@ export default function Layout({ children }) {
           <div className="footer-nav-block">
             <h2>Aavora Luxury</h2>
             <Link to="/" onClick={() => selectDivision("luxury", { navigateToHome: false })}>Luxury Overview</Link>
-            <Link to="/luxury/brass">Brass Statues (₹1,600/kg)</Link>
+            <Link to="/furniture-export">Furniture Exports</Link>
+            <Link to="/brass-export">Brass Export Hub</Link>
+            <Link to="/luxury/brass">Indian Brass Portfolio (82)</Link>
+            <a href="/catalogues/aavora-luxury-brass-export-catalogue.pdf" download="Aavora-Luxury-Indian-Brass-Export-Catalogue.pdf">
+              Brass Export PDF
+            </a>
             <Link to="/collections">Furniture Collections</Link>
             <Link to="/for-designers">For Designers</Link>
-            <Link to="/custom-sourcing">Custom Sourcing</Link>
             <Link to="/request-a-quote">Furniture Quote</Link>
           </div>
 
           <div className="footer-nav-block">
             <h2>Aavora Essentials</h2>
             <Link to="/essentials">All Commodities</Link>
-            <Link to="/essentials/fresh-vegetables">Fresh Vegetables</Link>
-            <Link to="/essentials/whole-spices">Whole Spices</Link>
-            <Link to="/essentials/ground-spices">Ground Spices &amp; Blends</Link>
-            <Link to="/essentials/bulk-orders">Bulk Orders</Link>
-            <Link to="/essentials/request-quotation">Commodity Quote</Link>
+            <Link to="/spices-export">Spices Export Hub</Link>
+            <Link to="/fresh-vegetables-export">Fresh Vegetables Hub</Link>
+            <Link to="/agricultural-products-export">Agri Commodities Hub</Link>
+            <Link to="/essentials/fresh-vegetables">Fresh Vegetables (24)</Link>
+            <Link to="/essentials/whole-spices">Whole Spices (23)</Link>
+            <Link to="/essentials/ground-spices">Ground Spices (12)</Link>
+            <a href="/catalogues/aavora-essentials-agricultural-export-catalogue.pdf" download="Aavora-Essentials-Agricultural-Export-Catalogue.pdf">
+              Essentials Export PDF
+            </a>
           </div>
 
           <div className="footer-contact-block">
-            <h2>Export Trade Desk</h2>
-            <span>Jodhpur, Rajasthan – India</span>
+            <h2>Export Desk &amp; Guides</h2>
+            <Link className="footer-contact-link" to="/guides">
+              Sourcing Guides <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <Link className="footer-contact-link" to="/markets">
+              Global Markets (UAE, UK, EU, US) <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <Link className="footer-contact-link" to="/contact">
+              Contact &amp; Consultation <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <span style={{ marginTop: "6px" }}>Jodhpur, Rajasthan – India</span>
             <a className="footer-contact-link" href="https://aavoraglobal.in">
               https://aavoraglobal.in <ArrowUpRight size={13} aria-hidden="true" />
             </a>

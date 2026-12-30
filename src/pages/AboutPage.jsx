@@ -7,8 +7,8 @@ export default function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Aavora Global"
-        description="Aavora Global is an India-based furniture sourcing and trade business in Jodhpur, Rajasthan, connecting international buyers with Indian furniture sourcing opportunities."
+        title="About Aavora Global | Indian Export & Sourcing Company"
+        description="Aavora Global is a Jodhpur, India-based international sourcing and export house spanning Aavora Luxury (furniture & brass handicrafts) and Aavora Essentials (spices, fresh vegetables & agri commodities)."
         path="/about"
       />
 
@@ -17,8 +17,8 @@ export default function AboutPage() {
           <p className="eyebrow hero-eyebrow">Jodhpur, Rajasthan, India</p>
           <h1>About Aavora Global</h1>
           <p>
-            An India-based furniture sourcing and trade intermediary focused on
-            curated product discovery and buyer-specific requirements.
+            An India-based export and sourcing partner uniting handcrafted luxury
+            interiors and agricultural commodities for global buyers.
           </p>
         </div>
       </section>
@@ -27,28 +27,34 @@ export default function AboutPage() {
         <BrandShowcasePanel />
         <div className="about-copy">
           <p className="eyebrow">Who We Are</p>
-          <h2>Bridging international buyers and India&apos;s furniture ecosystem.</h2>
+          <h2>Connecting global importers with India&apos;s craft and agricultural supply networks.</h2>
           <div className="about-body">
             <p>
-              Aavora Global is an India-based furniture sourcing and trade business
-              connecting international buyers with furniture sourcing opportunities
-              across India&apos;s furniture ecosystem.
+              Aavora Global operates from Jodhpur, Rajasthan across two structured
+              export divisions: <strong>Aavora Luxury</strong> (solid wood furniture,
+              bone inlay, brass statues, home décor, lighting, and architectural hardware)
+              and <strong>Aavora Essentials</strong> (fresh vegetables, whole and ground
+              spices, pulses, rice, and oilseeds).
             </p>
             <p>
-              Located in Jodhpur, Rajasthan—a prominent Indian furniture and handicraft
-              hub—we work as an independent sourcing intermediary rather than claiming
-              factory ownership over third-party collections.
+              Working cleanly as an independent sourcing and export intermediary rather
+              than claiming ownership of third-party factories, we focus on verified
+              specification clarity, realistic order scaling, and dependable B2B
+              coordination.
             </p>
             <p>
-              Our work centers on curated product discovery, accurate specification
-              presentation, custom requirement discussions, and preparing tailored
-              product selections for importers, wholesalers, retailers, interior
-              designers, architects, and hospitality buyers.
+              Whether serving interior designers seeking a single statement table, brass
+              importers booking multi-category sculptures and hardware, or food wholesalers
+              importing spice and vegetable containers, every requirement starts with
+              verified availability and clear export terms.
             </p>
           </div>
           <div className="inline-actions">
             <Link className="button button-dark" to="/catalogue">
-              Explore Product Catalogue <ArrowRight size={15} aria-hidden="true" />
+              Explore Luxury Collections <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link className="button button-forest" to="/essentials">
+              Explore Essentials Exports <ArrowRight size={15} aria-hidden="true" />
             </Link>
             <Link className="button button-forest-outline" to="/contact">
               Contact Trade Desk <ArrowUpRight size={15} aria-hidden="true" />

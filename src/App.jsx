@@ -10,9 +10,12 @@ import ContactPage from "./pages/ContactPage";
 import CustomSourcingPage from "./pages/CustomSourcingPage";
 import DesignersPage from "./pages/DesignersPage";
 import EssentialsPage from "./pages/EssentialsPage";
+import ExportCategoryLandingPage from "./pages/ExportCategoryLandingPage";
+import GuidesPage from "./pages/GuidesPage";
 import HomePage from "./pages/HomePage";
 import IndustriesPage from "./pages/IndustriesPage";
 import LuxuryBrassPage from "./pages/LuxuryBrassPage";
+import MarketsPage from "./pages/MarketsPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import ProjectSourcingPage from "./pages/ProjectSourcingPage";
 import RequestQuotePage from "./pages/RequestQuotePage";
@@ -86,8 +89,19 @@ export default function App() {
           <Route path="/essentials/fresh-vegetables" element={<EssentialsPage section="fresh-vegetables" />} />
           <Route path="/essentials/whole-spices" element={<EssentialsPage section="whole-spices" />} />
           <Route path="/essentials/ground-spices" element={<EssentialsPage section="ground-spices" />} />
+          <Route path="/essentials/pulses-rice-oilseeds" element={<EssentialsPage section="pulses-rice-oilseeds" />} />
           <Route path="/essentials/bulk-orders" element={<EssentialsPage section="bulk-orders" />} />
           <Route path="/essentials/request-quotation" element={<EssentialsPage section="request-quotation" />} />
+
+          {/* SEO Export Landing Hubs, Guides & International Markets */}
+          <Route path="/furniture-export" element={<ExportCategoryLandingPage routePath="/furniture-export" />} />
+          <Route path="/brass-export" element={<ExportCategoryLandingPage routePath="/brass-export" />} />
+          <Route path="/spices-export" element={<ExportCategoryLandingPage routePath="/spices-export" />} />
+          <Route path="/fresh-vegetables-export" element={<ExportCategoryLandingPage routePath="/fresh-vegetables-export" />} />
+          <Route path="/agricultural-products-export" element={<ExportCategoryLandingPage routePath="/agricultural-products-export" />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/guides/:slug" element={<GuidesPage />} />
+          <Route path="/markets" element={<MarketsPage />} />
 
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

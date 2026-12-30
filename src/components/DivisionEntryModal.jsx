@@ -30,9 +30,9 @@ export default function DivisionEntryModal() {
             <span className="brand-sub">GLOBAL</span>
           </div>
           <p className="entry-gate-kicker">INTERNATIONAL MULTI-DIVISION EXPORT HOUSE · INDIA</p>
-          <h1 id="entry-gate-title">
+          <h2 id="entry-gate-title">
             Welcome to Aavora Global. What are you looking for?
-          </h1>
+          </h2>
           <p className="entry-gate-sub">
             Select your sourcing division to enter a dedicated B2B trade catalog. You can
             switch divisions anytime from the header.

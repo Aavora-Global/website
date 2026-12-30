@@ -9,7 +9,7 @@ import {
   WHATSAPP_BASE_URL,
 } from "./EnquiryForm";
 import { ESSENTIALS_ALL_PRODUCTS } from "../data/essentialsCatalog";
-import { BRASS_STATUES_CATALOG, LUXURY_FURNITURE_CATEGORIES } from "../data/brassCatalog";
+import { BRASS_ALL_CATALOG, LUXURY_FURNITURE_CATEGORIES } from "../data/brassCatalog";
 
 const PACKAGING_OPTIONS = [
   "1 kg Retail / Food-Grade Pouch",
@@ -118,7 +118,7 @@ export default function ExportEnquiryForm({
   const catalogChoices =
     divisionMode === "luxury"
       ? [
-          ...BRASS_STATUES_CATALOG.map((p) => `${p.name} (${p.priceLabel})`),
+          ...BRASS_ALL_CATALOG.map((p) => `${p.name} (${p.aavoraRef})`),
           ...LUXURY_FURNITURE_CATEGORIES.map((c) => `${c.name} (Furniture)`),
         ]
       : ESSENTIALS_ALL_PRODUCTS.map((p) => `${p.name} (${p.collection} · ${p.indicativeFob})`);

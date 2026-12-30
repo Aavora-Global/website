@@ -35,6 +35,7 @@ import {
 } from "../components/EnquiryForm";
 import { BRASS_STATUES_CATALOG } from "../data/brassCatalog";
 import { activeProducts, CATALOGUE_CATEGORIES } from "../data/catalogue";
+import { HOME_SEO, LOCAL_BUSINESS_SCHEMA } from "../data/seoConfig";
 import { STRATEGIC_COLLECTIONS } from "../data/strategicCollections";
 
 const HOME_COLLECTIONS = CATALOGUE_CATEGORIES;
@@ -139,10 +140,13 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title="Aavora Global — Curated Furniture & Artisanal Sourcing from India"
-        description="Distinctive furniture, handcrafted statement pieces and bespoke sourcing for interior designers, architects, hospitality projects and premium buyers worldwide."
+        title={HOME_SEO.title}
+        description={HOME_SEO.description}
+        shareDescription={HOME_SEO.shareDescription}
+        keywords={HOME_SEO.keywords}
         path="/"
-        jsonLd={ORG_JSON_LD}
+        breadcrumbs={HOME_SEO.breadcrumbs}
+        jsonLd={LOCAL_BUSINESS_SCHEMA}
       />
 
       {/* 1. Premium Aavora Luxury Hero */}
@@ -691,15 +695,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 9B. Dual-Division International Export Hubs & Resources */}
+      <section className="home-export-hubs section-pad" aria-labelledby="export-hubs-heading">
+        <div className="section-inner">
+          <SectionHeading
+            eyebrow="AAVORA LUXURY & AAVORA ESSENTIALS"
+            title="Dedicated Export Divisions from India"
+            subtitle="Explore indexable wholesale export hubs across furniture, Indian brass, bulk whole & ground spices, fresh produce, and buyer import guides."
+            headingId="export-hubs-heading"
+          />
+          <div className="seo-4col-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+            <Link to="/furniture-export" className="seo-hub-link-card">
+              <span>AAVORA LUXURY</span>
+              <strong>Furniture Exports from India</strong>
+              <p>Solid wood, bone inlay, bar &amp; hospitality furniture.</p>
+            </Link>
+            <Link to="/brass-export" className="seo-hub-link-card">
+              <span>AAVORA LUXURY</span>
+              <strong>Indian Brass Exporters</strong>
+              <p>Statues, home décor, chandeliers &amp; Aligarh hardware.</p>
+            </Link>
+            <Link to="/spices-export" className="seo-hub-link-card is-ess">
+              <span>AAVORA ESSENTIALS</span>
+              <strong>Whole &amp; Ground Spice Exports</strong>
+              <p>Teja chilli, turmeric, cumin, cardamom &amp; custom blends.</p>
+            </Link>
+            <Link to="/fresh-vegetables-export" className="seo-hub-link-card is-ess">
+              <span>AAVORA ESSENTIALS</span>
+              <strong>Fresh Vegetable Exports</strong>
+              <p>Nasik red onions, potatoes, okra, chillies &amp; ginger.</p>
+            </Link>
+            <Link to="/agricultural-products-export" className="seo-hub-link-card is-ess">
+              <span>AAVORA ESSENTIALS</span>
+              <strong>Pulses, Rice &amp; Oilseeds</strong>
+              <p>1121 Basmati, chickpeas, lentils &amp; sesame seeds.</p>
+            </Link>
+            <Link to="/guides" className="seo-hub-link-card">
+              <span>BUYER ADVISORY</span>
+              <strong>Import Guides &amp; Markets</strong>
+              <p>Compliance checklists for UAE, Saudi, UK, EU &amp; USA buyers.</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 10. Final Enquiry CTA */}
       <section className="final-cta-band section-pad" aria-labelledby="final-cta-heading">
         <div className="final-cta-inner">
-          <p className="eyebrow hero-eyebrow">International Sourcing Desk</p>
-          <h2 id="final-cta-heading">Let&apos;s Find the Right Furniture for Your Market.</h2>
+          <p className="eyebrow hero-eyebrow">International Export &amp; Sourcing Desk</p>
+          <h2 id="final-cta-heading">Source Furniture, Brass &amp; Agricultural Commodities from India.</h2>
           <p>
-            Share your project brief, selected catalogue items, or custom specifications.
-            Our team in Jodhpur coordinates with relevant sourcing partners and guides you
-            through the next steps.
+            Share your project brief, brass product references, or wholesale food commodity schedule.
+            Our Jodhpur desk coordinates with verified Indian manufacturing and farm supply partners.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
             <PrimaryButton tone="light" to="/request-a-quote">

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Globe2, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
 import SeoHead from "../components/SeoHead";
 import { BrandLockup } from "../components/BrandLogo";
 import ConsultationWizard from "../components/ConsultationWizard";
@@ -8,11 +8,12 @@ import {
 } from "../components/EnquiryForm";
 
 export default function ContactPage() {
+  const verifiedEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim();
   return (
     <>
       <SeoHead
-        title="Let's Find the Right Piece — Contact Aavora Global"
-        description="Start a three-step consultation enquiry with Aavora Global in Jodhpur, Rajasthan for bespoke furniture, statement pieces, small batches, or hospitality projects."
+        title="Contact Aavora Global | India Export & Sourcing Trade Desk"
+        description="Contact Aavora Global in Jodhpur, India for B2B quotations across furniture, Indian brass handicrafts, spices, fresh vegetables, and agricultural exports."
         path="/contact"
       />
 
@@ -35,9 +36,9 @@ export default function ContactPage() {
             <h2 className="sr-only">AAVORA GLOBAL</h2>
           </div>
           <p>
-            International furniture and artisanal sourcing partner serving interior
-            designers, architects, hospitality buyers, retailers, and private project
-            clients worldwide.
+            International export and sourcing partner for furniture, Indian brass
+            handicrafts, spices, fresh vegetables, and agricultural commodities—serving
+            global importers, interior designers, hospitality buyers, and wholesalers.
           </p>
 
           <div className="contact-details-stack">
@@ -66,7 +67,7 @@ export default function ContactPage() {
                 <a
                   className="contact-link"
                   href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(
-                    "Hello Aavora Global, I'd like to discuss a furniture sourcing requirement.",
+                    "Hello Aavora Global, I'd like to discuss an export or sourcing requirement.",
                   )}`}
                   target="_blank"
                   rel="noreferrer"
@@ -75,6 +76,18 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
+
+            {verifiedEmail ? (
+              <div className="contact-detail-row">
+                <Mail size={16} className="contact-detail-icon" aria-hidden="true" />
+                <div>
+                  <strong>Email</strong>
+                  <a className="contact-link" href={`mailto:${verifiedEmail}`}>
+                    {verifiedEmail} <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            ) : null}
           </div>
 
           <div className="contact-wa-cta">

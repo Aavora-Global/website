@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Check,
   Container,
+  Download,
   Leaf,
   MessageCircle,
   Package,
@@ -17,7 +18,9 @@ import SeoHead from "../components/SeoHead";
 import ExportEnquiryForm from "../components/ExportEnquiryForm";
 import { WHATSAPP_BASE_URL } from "../components/EnquiryForm";
 import {
+  ESSENTIALS_AGRI_PRODUCTS,
   ESSENTIALS_ALL_PRODUCTS,
+  ESSENTIALS_CATALOGUE_PDF_URL,
   ESSENTIALS_FRESH_VEGETABLES,
   ESSENTIALS_GROUND_SPICES,
   ESSENTIALS_PRICE_DISCLAIMER,
@@ -29,8 +32,19 @@ const ESSENTIALS_NAV = [
   { label: "Fresh Vegetables", to: "/essentials/fresh-vegetables" },
   { label: "Whole Spices", to: "/essentials/whole-spices" },
   { label: "Ground Spices", to: "/essentials/ground-spices" },
+  { label: "Pulses, Rice & Oilseeds", to: "/essentials/pulses-rice-oilseeds" },
   { label: "Bulk Orders", to: "/essentials/bulk-orders" },
   { label: "Request Quotation", to: "/essentials/request-quotation" },
+];
+
+const COMPLIANCE_FRAMEWORKS = [
+  "IEC (DGFT Registration) & Commercial Export Filings",
+  "APEDA Scheduled Product Compliance (where applicable)",
+  "Spices Board CRES for Indian Spice Shipments (where applicable)",
+  "FSSAI Food-Grade Processing & Packing Alignment",
+  "Official Plant Quarantine Phytosanitary Certification",
+  "Third-Party Pesticide MRL, Aflatoxin & Microbiology Lab Testing",
+  "Harvest Lot Traceability & Destination-Specific Import Checks",
 ];
 
 const BULK_ORDER_PILLARS = [
@@ -75,6 +89,12 @@ function EssentialsProductCard({ item, isSelected, onToggleSelect, onRequestSing
         <p className="ess-card-desc">{item.description}</p>
 
         <dl className="ess-specs-list">
+          {item.varieties && (
+            <div>
+              <dt>Varieties</dt>
+              <dd>{item.varieties}</dd>
+            </div>
+          )}
           <div>
             <dt>Grade &amp; Specs</dt>
             <dd>{item.gradeSpecs}</dd>
@@ -191,9 +211,22 @@ export default function EssentialsPage({ section = "all" }) {
     [query],
   );
 
+  const filteredAgriProducts = useMemo(
+    () =>
+      ESSENTIALS_AGRI_PRODUCTS.filter(
+        (i) =>
+          !query ||
+          i.name.toLowerCase().includes(query) ||
+          i.gradeSpecs.toLowerCase().includes(query) ||
+          i.description.toLowerCase().includes(query),
+      ),
+    [query],
+  );
+
   const showVeg = section === "all" || section === "fresh-vegetables";
   const showWholeSpices = section === "all" || section === "whole-spices";
   const showGroundSpices = section === "all" || section === "ground-spices";
+  const showAgri = section === "all" || section === "pulses-rice-oilseeds";
   const showBulk = section === "all" || section === "bulk-orders";
 
   const pageMeta = {
@@ -220,6 +253,12 @@ export default function EssentialsPage({ section = "all" }) {
       desc: "Ambient-milled turmeric powder, chilli powder, cumin powder, coriander powder, and custom spice formulations in 1 kg to 25 kg export packs.",
       path: "/essentials/ground-spices",
       heading: "Collection B — Ground Indian Spices & Custom Blends.",
+    },
+    "pulses-rice-oilseeds": {
+      title: "Pulses, Chickpeas, Lentils, Basmati Rice & Oilseeds | Aavora Essentials",
+      desc: "Supplier-verified Indian chickpeas, lentils, Basmati & non-Basmati rice, groundnuts, sesame seeds and selected oilseeds for export.",
+      path: "/essentials/pulses-rice-oilseeds",
+      heading: "Collection C — Pulses, Rice & Oilseed Commodities.",
     },
     "bulk-orders": {
       title: "Bulk Agricultural Orders, Air & Container Logistics | Aavora Essentials",
@@ -276,12 +315,12 @@ export default function EssentialsPage({ section = "all" }) {
             </p>
             <div className="ess-hero-metrics">
               <div>
-                <strong>2 Core Collections</strong>
-                <span>Fresh Vegetables · Whole &amp; Ground Spices</span>
+                <strong>4 Export Collections</strong>
+                <span>Vegetables · Whole &amp; Ground Spices · Pulses &amp; Rice</span>
               </div>
               <div>
-                <strong>{ESSENTIALS_ALL_PRODUCTS.length} Export Commodities</strong>
-                <span>1 kg – 25 kg &amp; Container Packaging</span>
+                <strong>{ESSENTIALS_ALL_PRODUCTS.length} Commodities</strong>
+                <span>100g–1 kg Retail · 5–50 kg Bulk &amp; Containers</span>
               </div>
               <div>
                 <strong>FOB · CIF · CFR</strong>
@@ -292,6 +331,14 @@ export default function EssentialsPage({ section = "all" }) {
               <a className="button ess-btn-primary" href="#essentials-quotation">
                 <span>Request Multi-Product Quote</span>
                 <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                className="button ess-btn-outline"
+                href={ESSENTIALS_CATALOGUE_PDF_URL}
+                download="Aavora-Essentials-Agricultural-Export-Catalogue.pdf"
+              >
+                <Download size={15} aria-hidden="true" />
+                <span>Download Export Catalogue PDF</span>
               </a>
               <a
                 className="button ess-btn-outline"
@@ -335,19 +382,19 @@ export default function EssentialsPage({ section = "all" }) {
       </section>
 
       {/* Search & Filter Toolbar (on product views) */}
-      {(showVeg || showWholeSpices || showGroundSpices) && (
+      {(showVeg || showWholeSpices || showGroundSpices || showAgri) && (
         <section className="ess-toolbar-wrap">
           <div className="ess-toolbar">
             <div className="search-wrap" style={{ flex: "1 1 300px" }}>
               <Search size={16} className="search-icon" aria-hidden="true" />
               <label htmlFor="ess-search" className="sr-only">
-                Search vegetables and spices
+                Search vegetables, spices, pulses and rice
               </label>
               <input
                 id="ess-search"
                 type="search"
                 className="search-input"
-                placeholder="Search onions, Teja chilli, cumin, turmeric, cardamom, okra..."
+                placeholder="Search onions, Teja chilli, cumin, turmeric, cardamom, Basmati, okra..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -361,7 +408,7 @@ export default function EssentialsPage({ section = "all" }) {
                 className={`ess-tab-chip${section === "fresh-vegetables" ? " is-active" : ""}`}
                 to="/essentials/fresh-vegetables"
               >
-                Fresh Vegetables ({ESSENTIALS_FRESH_VEGETABLES.length})
+                Vegetables ({ESSENTIALS_FRESH_VEGETABLES.length})
               </Link>
               <Link
                 className={`ess-tab-chip${section === "whole-spices" ? " is-active" : ""}`}
@@ -374,6 +421,12 @@ export default function EssentialsPage({ section = "all" }) {
                 to="/essentials/ground-spices"
               >
                 Ground Spices ({ESSENTIALS_GROUND_SPICES.length})
+              </Link>
+              <Link
+                className={`ess-tab-chip${section === "pulses-rice-oilseeds" ? " is-active" : ""}`}
+                to="/essentials/pulses-rice-oilseeds"
+              >
+                Pulses, Rice &amp; Oilseeds ({ESSENTIALS_AGRI_PRODUCTS.length})
               </Link>
             </div>
           </div>
@@ -464,18 +517,50 @@ export default function EssentialsPage({ section = "all" }) {
         </section>
       )}
 
+      {/* Additional Agricultural Commodities: Pulses, Rice & Oilseeds */}
+      {showAgri && (
+        <section className="ess-section" id="pulses-rice-oilseeds" aria-labelledby="ess-agri-heading">
+          <div className="ess-section-head">
+            <div>
+              <p className="ess-eyebrow">ADDITIONAL AGRICULTURAL PRODUCTS · SUPPLIER VERIFIED</p>
+              <h2 id="ess-agri-heading">Pulses, Basmati &amp; Non-Basmati Rice &amp; Oilseeds</h2>
+            </div>
+            <p className="ess-section-intro">
+              Sourced strictly through verified Indian millers and hullers subject to current
+              crop availability and active export policy.
+            </p>
+          </div>
+
+          <div className="ess-grid">
+            {filteredAgriProducts.map((item) => (
+              <EssentialsProductCard
+                key={item.id}
+                item={item}
+                isSelected={selectedQuoteItems.includes(formatQuoteLabel(item))}
+                onToggleSelect={handleToggleSelect}
+                onRequestSingleQuote={handleRequestSingleQuote}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Bulk Orders & Trade Reliability */}
       {showBulk && (
         <section className="ess-section ess-section-bulk" aria-labelledby="ess-bulk-heading">
           <div className="ess-section-head">
             <div>
-              <p className="ess-eyebrow">LOGISTICS · PACKAGING · TRADE EXECUTION</p>
-              <h2 id="ess-bulk-heading">Bulk Orders &amp; Containerized Export Coordination</h2>
+              <p className="ess-eyebrow">LOGISTICS · PACKAGING · COMPLIANCE COORDINATION</p>
+              <h2 id="ess-bulk-heading">Bulk Orders, Regulatory Checks &amp; Export Readiness</h2>
             </div>
-            <p className="ess-section-intro">
-              Built for supermarkets, commodity wholesalers, foodservice distributors, and
-              spice packers ordering full pallets, air cargo, or 20ft/40ft containers.
-            </p>
+            <a
+              className="button ess-btn-primary"
+              href={ESSENTIALS_CATALOGUE_PDF_URL}
+              download="Aavora-Essentials-Agricultural-Export-Catalogue.pdf"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>Download Full B2B PDF Catalogue</span>
+            </a>
           </div>
 
           <div className="ess-bulk-grid">
@@ -489,6 +574,23 @@ export default function EssentialsPage({ section = "all" }) {
                 </article>
               );
             })}
+          </div>
+
+          <div className="ess-compliance-strip">
+            <h3>Indian Export Compliance &amp; Lot Verification Framework</h3>
+            <p>
+              Regulatory registrations and third-party laboratory testing (pesticide residue MRL,
+              aflatoxin, microbiology, moisture) are coordinated cleanly per destination rulebook—without
+              unverified certification claims.
+            </p>
+            <ul className="ess-compliance-list">
+              {COMPLIANCE_FRAMEWORKS.map((point) => (
+                <li key={point}>
+                  <ShieldCheck size={14} aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
